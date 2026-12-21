@@ -1,0 +1,104 @@
+{
+ "EMAIL": "luke.alphawolf@gmail.com",
+ "T": {
+  "it": {
+   "title": "Questa pagina non esiste",
+   "text": "Il link potrebbe essere vecchio, spostato o scritto male. Nessun problema: il resto del sito è dove l’hai lasciato.",
+   "home": "Torna alla home",
+   "report": "Segnala il link rotto",
+   "nofile": "File o directory non esistente",
+   "maybe": "// forse cercavi",
+   "subject": "Link rotto su texalphawolf.dev",
+   "body": "Ciao Luca, questo indirizzo non funziona: ",
+   "links": [
+    [
+     "Progetti",
+     "Main.dc.html#progetti",
+     "/#progetti"
+    ],
+    [
+     "Manuale",
+     "Libro.dc.html",
+     "/manuale"
+    ],
+    [
+     "CV",
+     "Main.dc.html#cv",
+     "/#cv"
+    ],
+    [
+     "Contatti",
+     "Main.dc.html#contatti",
+     "/#contatti"
+    ]
+   ],
+   "dirs": "progetti/  manuale/  cv/  contatti/"
+  },
+  "en": {
+   "title": "This page doesn’t exist",
+   "text": "The link may be old, moved or mistyped. No harm done: the rest of the site is right where you left it.",
+   "home": "Back to home",
+   "report": "Report the broken link",
+   "nofile": "No such file or directory",
+   "maybe": "// maybe you were looking for",
+   "subject": "Broken link on texalphawolf.dev",
+   "body": "Hi Luca, this address doesn’t work: ",
+   "links": [
+    [
+     "Projects",
+     "Main.dc.html#progetti",
+     "/en/#projects"
+    ],
+    [
+     "Handbook",
+     "Libro.dc.html",
+     "/en/handbook"
+    ],
+    [
+     "CV",
+     "Main.dc.html#cv",
+     "/en/#cv"
+    ],
+    [
+     "Contact",
+     "Main.dc.html#contatti",
+     "/en/#contact"
+    ]
+   ],
+   "dirs": "projects/  handbook/  cv/  contact/"
+  },
+  "de": {
+   "title": "Diese Seite gibt es nicht",
+   "text": "Der Link ist vielleicht alt, verschoben oder vertippt. Kein Problem: der Rest der Seite ist noch da.",
+   "home": "Zur Startseite",
+   "report": "Defekten Link melden",
+   "nofile": "Datei oder Verzeichnis nicht gefunden",
+   "maybe": "// vielleicht suchst du",
+   "subject": "Defekter Link auf texalphawolf.dev",
+   "body": "Hallo Luca, diese Adresse funktioniert nicht: ",
+   "links": [
+    [
+     "Projekte",
+     "Main.dc.html#progetti",
+     "/de/#projekte"
+    ],
+    [
+     "Handbuch",
+     "Libro.dc.html",
+     "/de/handbuch"
+    ],
+    [
+     "Lebenslauf",
+     "Main.dc.html#cv",
+     "/de/#lebenslauf"
+    ],
+    [
+     "Kontakt",
+     "Main.dc.html#contatti",
+     "/de/#kontakt"
+    ]
+   ],
+   "dirs": "projekte/  handbuch/  lebenslauf/  kontakt/"
+  }
+ }
+}

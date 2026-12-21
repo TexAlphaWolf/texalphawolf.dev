@@ -1,0 +1,746 @@
+{
+ "GH": "https://github.com/TexAlphaWolf/",
+ "ORDER": [
+  "axcrypt",
+  "sec-mini-siem",
+  "ticketbot"
+ ],
+ "BASE": {
+  "axcrypt": {
+   "name": "AXCrypt",
+   "repo": "AXCrypt",
+   "color": "#F9C97A",
+   "stack": [
+    "Rust",
+    "XChaCha20-Poly1305",
+    "Argon2id",
+    "Ed25519",
+    "BLAKE3",
+    "zstd",
+    "egui"
+   ]
+  },
+  "sec-mini-siem": {
+   "name": "Mini-SIEM",
+   "repo": "sec-mini-siem",
+   "color": "#F38BA8",
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLite",
+    "Alembic",
+    "Docker",
+    "MITRE ATT&CK"
+   ]
+  },
+  "ticketbot": {
+   "name": "TicketBot",
+   "repo": "ticketbot",
+   "color": "#6FD3F7",
+   "stack": [
+    "Python",
+    "discord.py",
+    "SQLite",
+    "Docker",
+    "Telegram API",
+    "FastAPI",
+    "React"
+   ]
+  }
+ },
+ "T": {
+  "it": {
+   "back": "Home",
+   "pick": "Scegli il progetto",
+   "caseStudy": "approfondimento",
+   "repo": "Repository",
+   "releases": "Release",
+   "eProblem": "// il problema",
+   "hProblem": "Da dove sono partito",
+   "eFlow": "// come funziona",
+   "hFlow": "Il percorso dei dati",
+   "eChoices": "// scelte tecniche",
+   "hChoices": "Cosa ho deciso e perché",
+   "eLimits": "// limiti noti",
+   "hLimits": "Cosa non fa (ancora)",
+   "allProjects": "Tutti i progetti",
+   "next": "Prossimo"
+  },
+  "en": {
+   "back": "Home",
+   "pick": "Choose the project",
+   "caseStudy": "case study",
+   "repo": "Repository",
+   "releases": "Releases",
+   "eProblem": "// the problem",
+   "hProblem": "Where I started",
+   "eFlow": "// how it works",
+   "hFlow": "How the data flows",
+   "eChoices": "// technical choices",
+   "hChoices": "What I decided and why",
+   "eLimits": "// known limits",
+   "hLimits": "What it doesn’t do (yet)",
+   "allProjects": "All projects",
+   "next": "Next"
+  },
+  "de": {
+   "back": "Home",
+   "pick": "Projekt wählen",
+   "caseStudy": "Fallstudie",
+   "repo": "Repository",
+   "releases": "Releases",
+   "eProblem": "// das problem",
+   "hProblem": "Der Ausgangspunkt",
+   "eFlow": "// so funktioniert es",
+   "hFlow": "Der Weg der Daten",
+   "eChoices": "// technische entscheidungen",
+   "hChoices": "Was ich entschieden habe und warum",
+   "eLimits": "// bekannte grenzen",
+   "hLimits": "Was es (noch) nicht kann",
+   "allProjects": "Alle Projekte",
+   "next": "Weiter"
+  }
+ },
+ "P": {
+  "axcrypt": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Finestra di AXCrypt per creare un archivio cifrato",
+    "tagline": "Un archiviatore compresso e cifrato, alternativa a 7-Zip e WinRAR, con un formato proprio documentato e verificabile.",
+    "problem": "Volevo un archiviatore con garanzie moderne che i formati più diffusi non danno tutte insieme: cifratura autenticata, nomi dei file nascosti, firma di chi ha creato l’archivio, più chiavi d’accesso e la possibilità di riparare un archivio danneggiato. Invece di aggiungere strati a un formato esistente, ho scritto il formato .axc da zero e ne ho documentato ogni byte.",
+    "flow": [
+     [
+      "File",
+      "cartella o file singolo"
+     ],
+     [
+      "FastCDC",
+      "divisione in blocchi"
+     ],
+     [
+      "BLAKE3",
+      "deduplicazione"
+     ],
+     [
+      "zstd",
+      "compressione"
+     ],
+     [
+      "XChaCha20-Poly1305",
+      "cifratura autenticata"
+     ],
+     [
+      "Indice + firma",
+      "indice cifrato, firma Ed25519"
+     ]
+    ],
+    "choices": [
+     [
+      "Il core non sa nulla dell’interfaccia",
+      "Tutta la logica (formato, crittografia, I/O) sta in una libreria che CLI e GUI usano allo stesso modo. Un core sicuro separato dall’interfaccia rende il progetto solido e facile da testare."
+     ],
+     [
+      "Cifratura a busta",
+      "Una chiave master casuale cifra i dati ed è protetta da fino a 8 “slot” (password e keyfile). Cambiare password riscrive solo lo slot, non l’archivio: è istantaneo."
+     ],
+     [
+      "Streaming a memoria limitata",
+      "Pacchettizzazione ed estrazione lavorano a blocchi: circa 25 MB di RAM anche con archivi oltre 1 GB, con il multithreading di rayon."
+     ],
+     [
+      "Recovery record separato",
+      "La parità Reed-Solomon sta in un file .rec accanto all’archivio, che resta intatto e firmato. Se alcuni blocchi si danneggiano, vengono ricostruiti dalla parità."
+     ]
+    ],
+    "stats": [
+     [
+      "53",
+      "test automatici"
+     ],
+     [
+      "~25 MB",
+      "RAM su archivi oltre 1 GB"
+     ],
+     [
+      "8",
+      "chiavi d’accesso per archivio"
+     ],
+     [
+      "v4",
+      "formato .axc documentato"
+     ]
+    ],
+    "limits": [
+     "protect e repair lavorano in memoria, non in streaming come pack e unpack.",
+     "Gli installer e la firma dei binari sono pensati per Windows; su Linux si compila da sorgente.",
+     "L’interfaccia è in inglese e italiano."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "AXCrypt window for creating an encrypted archive",
+    "tagline": "A compressed, encrypted archiver, an alternative to 7-Zip and WinRAR, with its own documented and verifiable format.",
+    "problem": "I wanted an archiver with modern guarantees that the common formats don’t give all together: authenticated encryption, hidden file names, a signature from whoever created the archive, several access keys and a way to repair a damaged archive. Instead of stacking layers on an existing format, I wrote the .axc format from scratch and documented every byte.",
+    "flow": [
+     [
+      "Files",
+      "folder or single file"
+     ],
+     [
+      "FastCDC",
+      "content-defined chunks"
+     ],
+     [
+      "BLAKE3",
+      "deduplication"
+     ],
+     [
+      "zstd",
+      "compression"
+     ],
+     [
+      "XChaCha20-Poly1305",
+      "authenticated encryption"
+     ],
+     [
+      "Index + signature",
+      "encrypted index, Ed25519 signature"
+     ]
+    ],
+    "choices": [
+     [
+      "The core knows nothing about the UI",
+      "All the logic (format, cryptography, I/O) lives in a library that the CLI and the GUI use the same way. A secure core kept apart from the interface makes the project solid and easy to test."
+     ],
+     [
+      "Envelope encryption",
+      "A random master key encrypts the data and is protected by up to 8 “slots” (password and keyfile). Changing the password rewrites only the slot, not the archive: it’s instant."
+     ],
+     [
+      "Bounded-memory streaming",
+      "Packing and extracting work block by block: about 25 MB of RAM even for archives over 1 GB, with rayon multithreading."
+     ],
+     [
+      "Separate recovery record",
+      "Reed-Solomon parity sits in a .rec file next to the archive, which stays untouched and signed. If some blocks get damaged, they are rebuilt from the parity."
+     ]
+    ],
+    "stats": [
+     [
+      "53",
+      "automated tests"
+     ],
+     [
+      "~25 MB",
+      "RAM on archives over 1 GB"
+     ],
+     [
+      "8",
+      "access keys per archive"
+     ],
+     [
+      "v4",
+      "documented .axc format"
+     ]
+    ],
+    "limits": [
+     "protect and repair work in memory, not streaming like pack and unpack.",
+     "Installers and binary signing target Windows; on Linux it builds from source.",
+     "The interface is in English and Italian."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "AXCrypt-Fenster zum Erstellen eines verschlüsselten Archivs",
+    "tagline": "Ein komprimierender, verschlüsselnder Archivierer, eine Alternative zu 7-Zip und WinRAR, mit eigenem dokumentiertem und überprüfbarem Format.",
+    "problem": "Ich wollte einen Archivierer mit modernen Garantien, die die gängigen Formate nicht alle gleichzeitig bieten: authentifizierte Verschlüsselung, verborgene Dateinamen, eine Signatur des Erstellers, mehrere Zugangsschlüssel und die Möglichkeit, ein beschädigtes Archiv zu reparieren. Statt ein bestehendes Format zu erweitern, habe ich das .axc-Format von Grund auf geschrieben und jedes Byte dokumentiert.",
+    "flow": [
+     [
+      "Dateien",
+      "Ordner oder einzelne Datei"
+     ],
+     [
+      "FastCDC",
+      "inhaltsbasierte Blöcke"
+     ],
+     [
+      "BLAKE3",
+      "Deduplizierung"
+     ],
+     [
+      "zstd",
+      "Kompression"
+     ],
+     [
+      "XChaCha20-Poly1305",
+      "authentifizierte Verschlüsselung"
+     ],
+     [
+      "Index + Signatur",
+      "verschlüsselter Index, Ed25519"
+     ]
+    ],
+    "choices": [
+     [
+      "Der Kern kennt die Oberfläche nicht",
+      "Die gesamte Logik (Format, Kryptografie, I/O) steckt in einer Bibliothek, die CLI und GUI gleich nutzen. Ein sicherer, von der Oberfläche getrennter Kern macht das Projekt robust und gut testbar."
+     ],
+     [
+      "Umschlagverschlüsselung",
+      "Ein zufälliger Hauptschlüssel verschlüsselt die Daten und ist durch bis zu 8 „Slots“ (Passwort und Keyfile) geschützt. Ein Passwortwechsel schreibt nur den Slot neu, nicht das Archiv: sofort."
+     ],
+     [
+      "Streaming mit begrenztem Speicher",
+      "Packen und Entpacken arbeiten blockweise: rund 25 MB RAM auch bei Archiven über 1 GB, mit Multithreading über rayon."
+     ],
+     [
+      "Getrennte Wiederherstellungsdaten",
+      "Die Reed-Solomon-Parität liegt in einer .rec-Datei neben dem Archiv, das unverändert und signiert bleibt. Beschädigte Blöcke werden aus der Parität wiederhergestellt."
+     ]
+    ],
+    "stats": [
+     [
+      "53",
+      "automatische Tests"
+     ],
+     [
+      "~25 MB",
+      "RAM bei Archiven über 1 GB"
+     ],
+     [
+      "8",
+      "Zugangsschlüssel pro Archiv"
+     ],
+     [
+      "v4",
+      "dokumentiertes .axc-Format"
+     ]
+    ],
+    "limits": [
+     "protect und repair arbeiten im Speicher, nicht im Streaming wie pack und unpack.",
+     "Installer und Signatur der Binärdateien zielen auf Windows; unter Linux wird aus dem Quellcode gebaut.",
+     "Die Oberfläche gibt es auf Englisch und Italienisch."
+    ]
+   }
+  },
+  "sec-mini-siem": {
+   "it": {
+    "area": "Cyber Security",
+    "alt": "Dashboard di Mini-SIEM con eventi, avvisi e principali sorgenti",
+    "tagline": "Un SIEM piccolo e leggibile: legge i log, riconosce gli attacchi con regole in stile Sigma e li mostra in una dashboard.",
+    "problem": "I SIEM veri sono enormi e difficili da studiare dall’interno. Volevo costruirne uno che si potesse capire in un pomeriggio, ma che facesse davvero il lavoro: leggere log Linux, web e Windows, normalizzarli, rilevare attacchi reali e avvisare chi deve intervenire. Circa 1.200 righe di Python, un processo, un database, nessuna coda di messaggi.",
+    "flow": [
+     [
+      "Log",
+      "auth, journald, nginx, Windows"
+     ],
+     [
+      "Parser",
+      "riga grezza → Event"
+     ],
+     [
+      "Regole",
+      "YAML in stile Sigma + soglie"
+     ],
+     [
+      "Database",
+      "PostgreSQL o SQLite"
+     ],
+     [
+      "API e dashboard",
+      "FastAPI, avvisi su Telegram"
+     ]
+    ],
+    "choices": [
+     [
+      "Prima normalizzare, poi rilevare",
+      "Le regole non vedono mai il testo grezzo: lavorano su campi come event_type, src_ip o status. Così una regola funziona qualunque sia il formato del log."
+     ],
+     [
+      "Regole ispirate a Sigma",
+      "19 regole in YAML, ognuna con la sua tecnica MITRE ATT&CK: brute force SSH, password spraying, scanner web, SQL injection, path traversal, nuovi amministratori su Windows e altro."
+     ],
+     [
+      "Un avviso per finestra",
+      "Quando una soglia scatta per un IP, quel gruppo resta in silenzio per una finestra: un attacco prolungato dà un avviso, non uno per ogni riga di log."
+     ],
+     [
+      "I log sono input ostile",
+      "Chi attacca controlla nomi utente, URL e user agent. I parser validano ciò che estraggono, la dashboard scrive solo con textContent e un test blocca la build se compare innerHTML."
+     ]
+    ],
+    "stats": [
+     [
+      "19",
+      "regole con tecnica MITRE ATT&CK"
+     ],
+     [
+      "4",
+      "sorgenti di log"
+     ],
+     [
+      "156",
+      "test automatici"
+     ],
+     [
+      "~1.200",
+      "righe di Python"
+     ]
+    ],
+    "limits": [
+     "Lo stato delle finestre di rilevamento è in memoria: va usato un solo worker.",
+     "C’è un token per l’invio e uno per la lettura, senza utenti né ruoli: va esposto solo in locale o dietro un reverse proxy con TLS.",
+     "Gruppi di log che arrivano fuori ordine possono non far scattare una soglia a cavallo tra due invii."
+    ]
+   },
+   "en": {
+    "area": "Cyber Security",
+    "alt": "Mini-SIEM dashboard with events, alerts and top sources",
+    "tagline": "A small, readable SIEM: it reads logs, spots attacks with Sigma-style rules and shows them in a dashboard.",
+    "problem": "Real SIEMs are huge and hard to study from the inside. I wanted to build one you can understand in an afternoon that still does the actual job: read Linux, web and Windows logs, normalise them, detect real attacks and alert the people who need to act. About 1,200 lines of Python, one process, one database, no message queue.",
+    "flow": [
+     [
+      "Logs",
+      "auth, journald, nginx, Windows"
+     ],
+     [
+      "Parser",
+      "raw line → Event"
+     ],
+     [
+      "Rules",
+      "Sigma-style YAML + thresholds"
+     ],
+     [
+      "Database",
+      "PostgreSQL or SQLite"
+     ],
+     [
+      "API and dashboard",
+      "FastAPI, Telegram alerts"
+     ]
+    ],
+    "choices": [
+     [
+      "Normalise first, then detect",
+      "Rules never see raw text: they match fields such as event_type, src_ip or status, so one rule works whatever the log format."
+     ],
+     [
+      "Sigma-inspired rules",
+      "19 YAML rules, each tagged with its MITRE ATT&CK technique: SSH brute force, password spraying, web scanners, SQL injection, path traversal, new Windows administrators and more."
+     ],
+     [
+      "One alert per window",
+      "When a threshold fires for an IP, that group stays silent for one window: a sustained attack gives one alert, not one per log line."
+     ],
+     [
+      "Logs are hostile input",
+      "Attackers control usernames, URLs and user agents. Parsers validate what they extract, the dashboard writes only with textContent, and a test fails the build if innerHTML appears."
+     ]
+    ],
+    "stats": [
+     [
+      "19",
+      "rules with MITRE ATT&CK technique"
+     ],
+     [
+      "4",
+      "log sources"
+     ],
+     [
+      "156",
+      "automated tests"
+     ],
+     [
+      "~1,200",
+      "lines of Python"
+     ]
+    ],
+    "limits": [
+     "Detection windows live in memory: run a single worker.",
+     "One token for ingest and one for reading, no users or roles: expose it only locally or behind a reverse proxy with TLS.",
+     "Batches arriving out of order can miss a threshold that spans two requests."
+    ]
+   },
+   "de": {
+    "area": "Cyber Security",
+    "alt": "Mini-SIEM-Dashboard mit Ereignissen, Alarmen und Top-Quellen",
+    "tagline": "Ein kleines, lesbares SIEM: Es liest Logs, erkennt Angriffe mit Sigma-ähnlichen Regeln und zeigt sie in einem Dashboard.",
+    "problem": "Echte SIEMs sind riesig und schwer von innen zu verstehen. Ich wollte eines bauen, das man an einem Nachmittag versteht und das trotzdem die eigentliche Arbeit macht: Linux-, Web- und Windows-Logs lesen, normalisieren, echte Angriffe erkennen und die Zuständigen alarmieren. Rund 1.200 Zeilen Python, ein Prozess, eine Datenbank, keine Message-Queue.",
+    "flow": [
+     [
+      "Logs",
+      "auth, journald, nginx, Windows"
+     ],
+     [
+      "Parser",
+      "Rohzeile → Event"
+     ],
+     [
+      "Regeln",
+      "Sigma-ähnliches YAML + Schwellen"
+     ],
+     [
+      "Datenbank",
+      "PostgreSQL oder SQLite"
+     ],
+     [
+      "API und Dashboard",
+      "FastAPI, Telegram-Alarme"
+     ]
+    ],
+    "choices": [
+     [
+      "Erst normalisieren, dann erkennen",
+      "Regeln sehen nie Rohtext: Sie arbeiten mit Feldern wie event_type, src_ip oder status, damit eine Regel unabhängig vom Logformat funktioniert."
+     ],
+     [
+      "Von Sigma inspirierte Regeln",
+      "19 YAML-Regeln, jede mit ihrer MITRE-ATT&CK-Technik: SSH-Brute-Force, Password Spraying, Web-Scanner, SQL-Injection, Path Traversal, neue Windows-Administratoren und mehr."
+     ],
+     [
+      "Ein Alarm pro Zeitfenster",
+      "Schlägt eine Schwelle für eine IP an, bleibt diese Gruppe ein Zeitfenster lang still: Ein anhaltender Angriff ergibt einen Alarm, nicht einen pro Logzeile."
+     ],
+     [
+      "Logs sind feindliche Eingaben",
+      "Angreifer kontrollieren Benutzernamen, URLs und User-Agents. Parser prüfen, was sie extrahieren, das Dashboard schreibt nur mit textContent, und ein Test lässt den Build bei innerHTML scheitern."
+     ]
+    ],
+    "stats": [
+     [
+      "19",
+      "Regeln mit MITRE-ATT&CK-Technik"
+     ],
+     [
+      "4",
+      "Logquellen"
+     ],
+     [
+      "156",
+      "automatische Tests"
+     ],
+     [
+      "~1.200",
+      "Zeilen Python"
+     ]
+    ],
+    "limits": [
+     "Die Erkennungsfenster liegen im Speicher: nur einen Worker verwenden.",
+     "Ein Token zum Einliefern und einer zum Lesen, ohne Benutzer oder Rollen: nur lokal oder hinter einem Reverse Proxy mit TLS betreiben.",
+     "Ungeordnet eintreffende Batches können eine Schwelle verfehlen, die zwei Anfragen umspannt."
+    ]
+   }
+  },
+  "ticketbot": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Trascrizione HTML di un ticket generata da TicketBot",
+    "tagline": "Il bot Discord che gestisce il supporto del mio server: ticket privati, priorità, trascrizioni, valutazioni e statistiche.",
+    "problem": "Sul mio server Discord le richieste di aiuto finivano disperse nei canali pubblici: messaggi persi, nessuna priorità, nessuno storico. Serviva un sistema che desse a ogni richiesta un canale privato con lo staff, tenesse traccia di chi se ne occupa e con quale urgenza, e conservasse tutto per dopo. È nato come TexBot ed è diventato TicketBot, usato su un server vero.",
+    "flow": [
+     [
+      "Pannello",
+      "tipo di ticket e modulo"
+     ],
+     [
+      "Canale privato",
+      "utente + staff"
+     ],
+     [
+      "Presa in carico",
+      "priorità e promemoria"
+     ],
+     [
+      "Chiusura",
+      "trascrizione HTML e TXT"
+     ],
+     [
+      "Feedback",
+      "valutazione, statistiche, export"
+     ]
+    ],
+    "choices": [
+     [
+      "SQLite con migrazioni e backup",
+      "Le impostazioni sono passate da un file JSON a SQLite con migrazione automatica dalla v1. Ogni giorno viene fatto un backup verificato e compresso, con comandi per elencarli e ripristinarli."
+     ],
+     [
+      "Trascrizioni in stile Discord",
+      "Ogni ticket diventa una pagina HTML con avatar, embed, immagini, reazioni ed emoji, più una versione .txt. Vanno al canale di log, all’archivio e all’utente."
+     ],
+     [
+      "Promemoria in base alla priorità",
+      "Se un ticket aspetta troppo una risposta (2 ore per l’alta priorità, 24 per la media, 48 per la bassa), il bot avvisa chi l’ha preso o lo staff, anche su Telegram."
+     ],
+     [
+      "Protezione dagli abusi",
+      "Blocchi temporanei o permanenti, attesa minima tra due ticket, scarto degli allegati eseguibili e protezione dell’export Excel dalla formula injection."
+     ]
+    ],
+    "stats": [
+     [
+      "61",
+      "test automatici"
+     ],
+     [
+      "3",
+      "lingue (IT, EN, DE)"
+     ],
+     [
+      "5",
+      "versioni di Python nella CI"
+     ],
+     [
+      "V3",
+      "in beta con dashboard web"
+     ]
+    ],
+    "limits": [
+     "La v2 si gestisce solo da Discord: la dashboard web arriva con la V3.",
+     "Un solo ticket aperto per utente alla volta, per scelta.",
+     "Per le trascrizioni serve l’intent Message Content attivo nel Developer Portal."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "HTML ticket transcript generated by TicketBot",
+    "tagline": "The Discord bot that runs support on my server: private tickets, priorities, transcripts, ratings and statistics.",
+    "problem": "On my Discord server, requests for help got scattered across public channels: lost messages, no priority, no history. I needed a system that gives every request a private channel with the staff, tracks who is handling it and how urgently, and keeps everything for later. It started as TexBot and grew into TicketBot, used on a real server.",
+    "flow": [
+     [
+      "Panel",
+      "ticket type and form"
+     ],
+     [
+      "Private channel",
+      "user + staff"
+     ],
+     [
+      "Claim",
+      "priority and reminders"
+     ],
+     [
+      "Close",
+      "HTML and TXT transcript"
+     ],
+     [
+      "Feedback",
+      "rating, statistics, export"
+     ]
+    ],
+    "choices": [
+     [
+      "SQLite with migrations and backups",
+      "Settings moved from a JSON file to SQLite with automatic migration from v1. Every day a checked, compressed backup is made, with commands to list and restore them."
+     ],
+     [
+      "Discord-style transcripts",
+      "Every ticket becomes an HTML page with avatars, embeds, images, reactions and emoji, plus a .txt version. They go to the log channel, the archive and the user."
+     ],
+     [
+      "Priority-based reminders",
+      "If a ticket waits too long for a reply (2 hours for high priority, 24 for medium, 48 for low), the bot pings whoever claimed it or the staff, on Telegram too."
+     ],
+     [
+      "Abuse protection",
+      "Temporary or permanent blocks, a minimum time between two tickets, executable attachments skipped and the Excel export protected against formula injection."
+     ]
+    ],
+    "stats": [
+     [
+      "61",
+      "automated tests"
+     ],
+     [
+      "3",
+      "languages (EN, IT, DE)"
+     ],
+     [
+      "5",
+      "Python versions in CI"
+     ],
+     [
+      "V3",
+      "in beta with a web dashboard"
+     ]
+    ],
+    "limits": [
+     "v2 is managed only from Discord: the web dashboard comes with V3.",
+     "One open ticket per user at a time, by design.",
+     "Transcripts need the Message Content intent enabled in the Developer Portal."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "Von TicketBot erzeugtes HTML-Transkript eines Tickets",
+    "tagline": "Der Discord-Bot für den Support auf meinem Server: private Tickets, Prioritäten, Transkripte, Bewertungen und Statistiken.",
+    "problem": "Auf meinem Discord-Server landeten Hilfeanfragen verstreut in öffentlichen Kanälen: verlorene Nachrichten, keine Priorität, kein Verlauf. Ich brauchte ein System, das jeder Anfrage einen privaten Kanal mit dem Team gibt, festhält, wer sich wie dringend darum kümmert, und alles aufbewahrt. Es begann als TexBot und wurde zu TicketBot, im Einsatz auf einem echten Server.",
+    "flow": [
+     [
+      "Panel",
+      "Tickettyp und Formular"
+     ],
+     [
+      "Privater Kanal",
+      "Nutzer + Team"
+     ],
+     [
+      "Übernahme",
+      "Priorität und Erinnerungen"
+     ],
+     [
+      "Schließen",
+      "HTML- und TXT-Transkript"
+     ],
+     [
+      "Feedback",
+      "Bewertung, Statistik, Export"
+     ]
+    ],
+    "choices": [
+     [
+      "SQLite mit Migrationen und Backups",
+      "Die Einstellungen sind von einer JSON-Datei zu SQLite gewechselt, mit automatischer Migration aus v1. Täglich entsteht ein geprüftes, komprimiertes Backup, mit Befehlen zum Auflisten und Wiederherstellen."
+     ],
+     [
+      "Transkripte im Discord-Stil",
+      "Jedes Ticket wird zu einer HTML-Seite mit Avataren, Embeds, Bildern, Reaktionen und Emojis, dazu eine .txt-Version. Sie gehen an den Log-Kanal, das Archiv und den Nutzer."
+     ],
+     [
+      "Erinnerungen nach Priorität",
+      "Wartet ein Ticket zu lange auf eine Antwort (2 Stunden bei hoher, 24 bei mittlerer, 48 bei niedriger Priorität), erinnert der Bot den Bearbeiter oder das Team, auch per Telegram."
+     ],
+     [
+      "Schutz vor Missbrauch",
+      "Befristete oder dauerhafte Sperren, Mindestabstand zwischen zwei Tickets, ausführbare Anhänge werden verworfen und der Excel-Export ist gegen Formel-Injection geschützt."
+     ]
+    ],
+    "stats": [
+     [
+      "61",
+      "automatische Tests"
+     ],
+     [
+      "3",
+      "Sprachen (DE, EN, IT)"
+     ],
+     [
+      "5",
+      "Python-Versionen in der CI"
+     ],
+     [
+      "V3",
+      "in der Beta mit Web-Dashboard"
+     ]
+    ],
+    "limits": [
+     "v2 wird nur über Discord verwaltet: das Web-Dashboard kommt mit V3.",
+     "Ein offenes Ticket pro Nutzer gleichzeitig, bewusst so gewählt.",
+     "Für Transkripte muss der Message-Content-Intent im Developer Portal aktiv sein."
+    ]
+   }
+  }
+ }
+}

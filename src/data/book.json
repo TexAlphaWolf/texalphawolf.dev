@@ -1,0 +1,508 @@
+{
+ "EMAIL_TO": "luke.alphawolf@gmail.com",
+ "REPO": "https://github.com/TexAlphaWolf/Computer-Science-and-Cybersecurity",
+ "BASE": "https://github.com/TexAlphaWolf/Computer-Science-and-Cybersecurity/releases/latest/download/",
+ "FILE_IT": "Informatica-e-Cybersecurity.pdf",
+ "FILE_EN": "Computer-Science-and-Cybersecurity.pdf",
+ "SHA_IT": "96DC76222F824CC5E899D784CCC9183409A8AC6332092654D4F171AAB70DC899",
+ "SHA_EN": "B836FFFB4FE4F94279B29F8B15DC4E45EC08322471D950617D8CA96CB3FF5EF3",
+ "CH_IT": [
+  "Informazione e architettura",
+  "Sistemi operativi",
+  "Matematica discreta e logica",
+  "Algoritmi e strutture dati",
+  "Teoria della computazione e compilatori",
+  "Modelli di riferimento, livello fisico e collegamento",
+  "Livello di rete, IP e routing",
+  "Trasporto e protocolli applicativi",
+  "Reti aziendali, wireless e mobili",
+  "Sistemi distribuiti e cloud",
+  "Paradigmi e concetti dei linguaggi",
+  "Python",
+  "Il linguaggio C",
+  "C++ moderno",
+  "Java e Kotlin",
+  "C# e .NET",
+  "Web lato client",
+  "Web lato server",
+  "Basi di dati e SQL",
+  "Linux, Bash e PowerShell",
+  "Assembly e basso livello",
+  "Sviluppo di applicazioni mobili",
+  "Statistica e data science",
+  "Machine learning e intelligenza artificiale",
+  "Grafica, audio e video digitali",
+  "Principi di sicurezza e gestione del rischio",
+  "Crittografia",
+  "Identità e controllo degli accessi",
+  "Sicurezza delle reti",
+  "Sicurezza delle applicazioni web",
+  "Sicurezza del software e vulnerabilità di memoria",
+  "Penetration testing e red teaming",
+  "Difesa, SOC e risposta agli incidenti",
+  "Digital forensics e analisi del malware",
+  "Windows e Active Directory",
+  "Sicurezza del cloud, dei container e DevSecOps",
+  "Sistemi embedded, IoT e sistemi industriali",
+  "Privacy, normative e governance della sicurezza",
+  "Ingegneria del software",
+  "Esercizio dei sistemi: SRE e osservabilità",
+  "Sistemi critici: aerospazio e difesa",
+  "Tecnologie emergenti: quantum computing e oltre",
+  "Insegnare informatica e cybersecurity"
+ ],
+ "CH_EN": [
+  "Information and Architecture",
+  "Operating Systems",
+  "Discrete Mathematics and Logic",
+  "Algorithms and Data Structures",
+  "Theory of Computation and Compilers",
+  "Reference Models, Physical and Data Link Layers",
+  "Network Layer, IP and Routing",
+  "Transport and Application Protocols",
+  "Enterprise, Wireless and Mobile Networks",
+  "Distributed Systems and Cloud",
+  "Programming Paradigms and Language Concepts",
+  "Python",
+  "The C Language",
+  "Modern C++",
+  "Java and Kotlin",
+  "C# and .NET",
+  "Client-Side Web",
+  "Server-Side Web",
+  "Databases and SQL",
+  "Linux, Bash and PowerShell",
+  "Assembly and Low-Level Programming",
+  "Mobile App Development",
+  "Statistics and Data Science",
+  "Machine Learning and Artificial Intelligence",
+  "Digital Graphics, Audio and Video",
+  "Security Principles and Risk Management",
+  "Cryptography",
+  "Identity and Access Control",
+  "Network Security",
+  "Web Application Security",
+  "Software Security and Memory Vulnerabilities",
+  "Penetration Testing and Red Teaming",
+  "Defense, SOC and Incident Response",
+  "Digital Forensics and Malware Analysis",
+  "Windows and Active Directory",
+  "Cloud, Container and DevSecOps Security",
+  "Embedded, IoT and Industrial Systems",
+  "Privacy, Regulation and Security Governance",
+  "Software Engineering",
+  "Systems Operations: SRE and Observability",
+  "Critical Systems: Aerospace and Defense",
+  "Emerging Technologies: Quantum Computing and Beyond",
+  "Teaching Computer Science and Cybersecurity"
+ ],
+ "APP_IT": [
+  "Progetti finali",
+  "Schede di riferimento rapido",
+  "Glossario",
+  "Bibliografia generale"
+ ],
+ "APP_EN": [
+  "Capstone Projects",
+  "Quick Reference Sheets",
+  "Glossary",
+  "General Bibliography"
+ ],
+ "T": {
+  "it": {
+   "slug": "/manuale",
+   "nDl": "Scarica",
+   "nIdx": "Indice",
+   "nLic": "Licenza",
+   "nRep": "Segnalazioni",
+   "prompt": "$ open manuale.pdf",
+   "title": "Informatica e Cybersecurity",
+   "sub": "Manuale per lo studio e l’insegnamento",
+   "lead": "Un manuale gratuito che parte dalle basi dell’informatica e arriva alla sicurezza di reti, sistemi e cloud. Ogni capitolo ha spiegazioni con esempi e diagrammi, esercizi di programmazione, laboratori e indicazioni per chi lo usa in classe.",
+   "bDl": "Scarica il PDF",
+   "bIdx": "Sfoglia l’indice",
+   "stats": [
+    [
+     "1.025",
+     "pagine"
+    ],
+    [
+     "43",
+     "capitoli"
+    ],
+    [
+     "Gratis",
+     "licenza CC"
+    ],
+    [
+     "IT · EN",
+     "due edizioni"
+    ]
+   ],
+   "coverAlt": "Copertina del manuale",
+   "coverTitle": "Informatica e Cybersecurity",
+   "coverSub": "Manuale per lo studio e l’insegnamento",
+   "fEye": "// cosa trovi",
+   "fTitle": "Pensato per studiare e per insegnare",
+   "features": [
+    [
+     "Spiegazioni con esempi",
+     "Ogni argomento parte dal perché, con esempi concreti e diagrammi."
+    ],
+    [
+     "Esercizi di programmazione",
+     "Esercizi scritti e pratici in ogni capitolo, con le soluzioni."
+    ],
+    [
+     "Laboratori",
+     "Attività guidate per mettere le mani su reti, sistemi e codice."
+    ],
+    [
+     "Per chi insegna",
+     "Tempi indicativi delle lezioni, errori comuni degli studenti e verifiche."
+    ],
+    [
+     "Progetti finali",
+     "Progetti che riuniscono quello che hai studiato nel percorso."
+    ],
+    [
+     "Letture consigliate",
+     "Una bibliografia per capitolo, per chi vuole approfondire."
+    ]
+   ],
+   "dTitle": "Scarica il manuale",
+   "dText": "Gratuito, in italiano e in inglese. Le due edizioni escono sempre insieme, con le correzioni arrivate dalle segnalazioni.",
+   "dAll": "Tutte le versioni",
+   "copy": "Copia",
+   "copied": "Copiato ✓",
+   "iEye": "// indice",
+   "iTitle": "43 capitoli e 4 appendici",
+   "iNote": "",
+   "iSearch": "Cerca un argomento",
+   "iPh": "es. firewall, Python, cloud…",
+   "iNone": "Nessun capitolo trovato per questa ricerca.",
+   "iMore": "Mostra tutto l’indice",
+   "iLess": "Mostra meno",
+   "app": "Appendice",
+   "lEye": "// licenza",
+   "lIntro": "Puoi scaricare, stampare, condividere e adattare il manuale, anche per le tue lezioni, a tre condizioni:",
+   "terms": [
+    [
+     "Attribuzione",
+     "citi l’autore e il link a questa pagina."
+    ],
+    [
+     "Non commerciale",
+     "non lo vendi e non lo usi a scopo di lucro."
+    ],
+    [
+     "Stessa licenza",
+     "le versioni modificate escono con la stessa licenza."
+    ]
+   ],
+   "lCode": "Il codice degli esempi e degli esercizi è rilasciato con licenza MIT: puoi riusarlo liberamente, anche nei tuoi progetti.",
+   "lLink": "Testo completo della licenza →",
+   "lUrl": "deed.it",
+   "nEye": "// come è nato",
+   "nTitle": "Nota sulla realizzazione",
+   "nText1": "Ho progettato il manuale, scelto gli argomenti e il percorso didattico, e ho rivisto e verificato i contenuti tecnici. Per la stesura dei testi, degli esempi e degli esercizi mi sono aiutato con strumenti di intelligenza artificiale.",
+   "nText2": "Un lavoro di queste dimensioni può contenere errori: se ne trovi uno, segnalalo qui sotto. Ogni correzione confermata entra nella versione successiva.",
+   "rEye": "// segnalazioni",
+   "rTitle": "Hai trovato un errore?",
+   "rText": "Refusi, codice che non funziona, una soluzione sbagliata o un’idea per migliorare un capitolo: ogni segnalazione aiuta.",
+   "rTypeLabel": "Tipo di segnalazione",
+   "types": [
+    "Errore tecnico",
+    "Refuso",
+    "Codice che non funziona",
+    "Esercizio o soluzione",
+    "Suggerimento"
+   ],
+   "rChap": "Capitolo",
+   "rPage": "Pagina",
+   "rWho": "Nome (facoltativo)",
+   "rWhoPh": "Come vuoi essere citato",
+   "rEdition": "Edizione",
+   "rDesc": "Descrizione *",
+   "rDescPh": "Cosa c’è di sbagliato e, se lo sai, come andrebbe corretto.",
+   "rHelp": "Si apre Gmail con la segnalazione già compilata. Non usi Gmail? Scrivi a",
+   "rSend": "Invia segnalazione",
+   "mail": {
+    "pre": "[Manuale]",
+    "type": "Tipo",
+    "chap": "Capitolo",
+    "page": "Pagina",
+    "ed": "Edizione",
+    "ver": "Versione",
+    "ch": "cap.",
+    "p": "p."
+   }
+  },
+  "en": {
+   "slug": "/handbook",
+   "nDl": "Download",
+   "nIdx": "Contents",
+   "nLic": "License",
+   "nRep": "Report an error",
+   "prompt": "$ open handbook.pdf",
+   "title": "Computer Science and Cybersecurity",
+   "sub": "A Handbook for Learning and Teaching",
+   "lead": "A free handbook that goes from the foundations of computer science to the security of networks, systems and the cloud. Every chapter combines explanations with examples and diagrams, programming exercises, hands-on labs and notes for teachers.",
+   "bDl": "Download the PDF",
+   "bIdx": "Browse the contents",
+   "stats": [
+    [
+     "1,025",
+     "pages"
+    ],
+    [
+     "43",
+     "chapters"
+    ],
+    [
+     "Free",
+     "CC license"
+    ],
+    [
+     "IT · EN",
+     "two editions"
+    ]
+   ],
+   "coverAlt": "Handbook cover",
+   "coverTitle": "Computer Science and Cybersecurity",
+   "coverSub": "A Handbook for Learning and Teaching",
+   "fEye": "// what’s inside",
+   "fTitle": "Made for learning and for teaching",
+   "features": [
+    [
+     "Explanations with examples",
+     "Every topic starts from the why, with concrete examples and diagrams."
+    ],
+    [
+     "Programming exercises",
+     "Written and hands-on exercises in every chapter, with solutions."
+    ],
+    [
+     "Labs",
+     "Guided activities to get your hands on networks, systems and code."
+    ],
+    [
+     "For teachers",
+     "Lesson timing, common student mistakes and assessments."
+    ],
+    [
+     "Capstone projects",
+     "Projects that bring together everything you studied."
+    ],
+    [
+     "Further reading",
+     "A bibliography for every chapter, for those who want to go deeper."
+    ]
+   ],
+   "dTitle": "Download the handbook",
+   "dText": "Free, in English and Italian. Both editions are always released together, with the fixes that come from your reports.",
+   "dAll": "All versions",
+   "copy": "Copy",
+   "copied": "Copied ✓",
+   "iEye": "// contents",
+   "iTitle": "43 chapters and 4 appendices",
+   "iNote": "",
+   "iSearch": "Search a topic",
+   "iPh": "e.g. firewall, Python, cloud…",
+   "iNone": "No chapter matches this search.",
+   "iMore": "Show all contents",
+   "iLess": "Show less",
+   "app": "Appendix",
+   "lEye": "// license",
+   "lIntro": "You may download, print, share and adapt the handbook, including for your own lessons, on three conditions:",
+   "terms": [
+    [
+     "Attribution",
+     "credit the author and link to this page."
+    ],
+    [
+     "NonCommercial",
+     "don’t sell it or use it for profit."
+    ],
+    [
+     "ShareAlike",
+     "adapted versions are released under the same license."
+    ]
+   ],
+   "lCode": "The code in examples and exercises is released under the MIT license: reuse it freely, including in your own projects.",
+   "lLink": "Full license text →",
+   "lUrl": "deed.en",
+   "nEye": "// how it was made",
+   "nTitle": "A note on how it was made",
+   "nText1": "I designed the handbook, chose the topics and the learning path, and reviewed and checked the technical content. I used artificial intelligence tools to help draft the text, examples and exercises.",
+   "nText2": "A work this size can contain mistakes: if you find one, report it below. Every confirmed fix goes into the next version.",
+   "rEye": "// report an error",
+   "rTitle": "Found a mistake?",
+   "rText": "Typos, broken code, a wrong solution or an idea to improve a chapter: every report helps.",
+   "rTypeLabel": "Type of report",
+   "types": [
+    "Technical error",
+    "Typo",
+    "Code doesn’t work",
+    "Exercise or solution",
+    "Suggestion"
+   ],
+   "rChap": "Chapter",
+   "rPage": "Page",
+   "rWho": "Name (optional)",
+   "rWhoPh": "How you’d like to be credited",
+   "rEdition": "Edition",
+   "rDesc": "Description *",
+   "rDescPh": "What’s wrong and, if you know, how it should be fixed.",
+   "rHelp": "Gmail opens with the report already filled in. Not using Gmail? Write to",
+   "rSend": "Send report",
+   "mail": {
+    "pre": "[Handbook]",
+    "type": "Type",
+    "chap": "Chapter",
+    "page": "Page",
+    "ed": "Edition",
+    "ver": "Version",
+    "ch": "ch.",
+    "p": "p."
+   }
+  },
+  "de": {
+   "slug": "/handbuch",
+   "nDl": "Download",
+   "nIdx": "Inhalt",
+   "nLic": "Lizenz",
+   "nRep": "Fehler melden",
+   "prompt": "$ open handbook.pdf",
+   "title": "Computer Science and Cybersecurity",
+   "sub": "Ein Handbuch zum Lernen und Lehren",
+   "lead": "Ein kostenloses Handbuch, das von den Grundlagen der Informatik bis zur Sicherheit von Netzwerken, Systemen und Cloud reicht. Jedes Kapitel bietet Erklärungen mit Beispielen und Diagrammen, Programmieraufgaben, Labore und Hinweise für Lehrkräfte. Verfügbar auf Englisch und Italienisch.",
+   "bDl": "PDF herunterladen",
+   "bIdx": "Inhalt ansehen",
+   "stats": [
+    [
+     "1.025",
+     "Seiten"
+    ],
+    [
+     "43",
+     "Kapitel"
+    ],
+    [
+     "Gratis",
+     "CC-Lizenz"
+    ],
+    [
+     "IT · EN",
+     "zwei Ausgaben"
+    ]
+   ],
+   "coverAlt": "Cover des Handbuchs",
+   "coverTitle": "Computer Science and Cybersecurity",
+   "coverSub": "A Handbook for Learning and Teaching",
+   "fEye": "// inhalt",
+   "fTitle": "Gemacht zum Lernen und Lehren",
+   "features": [
+    [
+     "Erklärungen mit Beispielen",
+     "Jedes Thema beginnt beim Warum, mit konkreten Beispielen und Diagrammen."
+    ],
+    [
+     "Programmieraufgaben",
+     "Schriftliche und praktische Aufgaben in jedem Kapitel, mit Lösungen."
+    ],
+    [
+     "Labore",
+     "Angeleitete Übungen an Netzwerken, Systemen und Code."
+    ],
+    [
+     "Für Lehrkräfte",
+     "Zeitplanung der Stunden, typische Fehler und Prüfungen."
+    ],
+    [
+     "Abschlussprojekte",
+     "Projekte, die alles Gelernte zusammenführen."
+    ],
+    [
+     "Weiterführende Literatur",
+     "Eine Bibliografie pro Kapitel zum Vertiefen."
+    ]
+   ],
+   "dTitle": "Handbuch herunterladen",
+   "dText": "Kostenlos, auf Englisch und Italienisch. Beide Ausgaben erscheinen immer gemeinsam, mit den Korrekturen aus euren Meldungen.",
+   "dAll": "Alle Versionen",
+   "copy": "Kopieren",
+   "copied": "Kopiert ✓",
+   "iEye": "// inhalt",
+   "iTitle": "43 Kapitel und 4 Anhänge",
+   "iNote": "Kapiteltitel der englischen Ausgabe",
+   "iSearch": "Thema suchen",
+   "iPh": "z. B. Firewall, Python, Cloud…",
+   "iNone": "Kein Kapitel gefunden.",
+   "iMore": "Ganzes Inhaltsverzeichnis",
+   "iLess": "Weniger anzeigen",
+   "app": "Appendix",
+   "lEye": "// lizenz",
+   "lIntro": "Du darfst das Handbuch herunterladen, drucken, teilen und anpassen, auch für deinen Unterricht, unter drei Bedingungen:",
+   "terms": [
+    [
+     "Namensnennung",
+     "nenne den Autor und verlinke diese Seite."
+    ],
+    [
+     "Nicht kommerziell",
+     "verkaufe es nicht und nutze es nicht gewinnorientiert."
+    ],
+    [
+     "Gleiche Lizenz",
+     "angepasste Versionen erscheinen unter derselben Lizenz."
+    ]
+   ],
+   "lCode": "Der Code der Beispiele und Aufgaben steht unter der MIT-Lizenz: du kannst ihn frei wiederverwenden, auch in eigenen Projekten.",
+   "lLink": "Vollständiger Lizenztext →",
+   "lUrl": "deed.de",
+   "nEye": "// entstehung",
+   "nTitle": "Wie das Handbuch entstanden ist",
+   "nText1": "Ich habe das Handbuch konzipiert, die Themen und den Lernweg ausgewählt und die technischen Inhalte geprüft. Beim Verfassen der Texte, Beispiele und Aufgaben habe ich Werkzeuge der künstlichen Intelligenz genutzt.",
+   "nText2": "Ein Werk dieses Umfangs kann Fehler enthalten: Wenn du einen findest, melde ihn unten. Jede bestätigte Korrektur kommt in die nächste Version.",
+   "rEye": "// fehler melden",
+   "rTitle": "Einen Fehler gefunden?",
+   "rText": "Tippfehler, Code, der nicht läuft, eine falsche Lösung oder eine Idee für ein Kapitel: jede Meldung hilft.",
+   "rTypeLabel": "Art der Meldung",
+   "types": [
+    "Technischer Fehler",
+    "Tippfehler",
+    "Code funktioniert nicht",
+    "Aufgabe oder Lösung",
+    "Vorschlag"
+   ],
+   "rChap": "Kapitel",
+   "rPage": "Seite",
+   "rWho": "Name (optional)",
+   "rWhoPh": "Wie du genannt werden möchtest",
+   "rEdition": "Ausgabe",
+   "rDesc": "Beschreibung *",
+   "rDescPh": "Was ist falsch und, wenn du es weißt, wie sollte es korrigiert werden?",
+   "rHelp": "Gmail öffnet sich mit der ausgefüllten Meldung. Kein Gmail? Schreib an",
+   "rSend": "Meldung senden",
+   "mail": {
+    "pre": "[Handbook]",
+    "type": "Art",
+    "chap": "Kapitel",
+    "page": "Seite",
+    "ed": "Ausgabe",
+    "ver": "Version",
+    "ch": "Kap.",
+    "p": "S."
+   }
+  }
+ },
+ "COLORS": [
+  "#6FD3F7",
+  "#A78BFA",
+  "#7EE0A8",
+  "#F38BA8",
+  "#F9C97A",
+  "#6FD3F7"
+ ]
+}

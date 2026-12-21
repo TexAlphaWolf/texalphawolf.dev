@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Case from '../../../components/Case.astro';
+import cases from '../../../data/cases.json';
+import { ROUTES } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  return cases.ORDER.map((slug) => ({ params: { slug } }));
+}
+const lang = 'en';
+const { slug } = Astro.params;
+const c = cases.P[slug][lang];
+const name = cases.BASE[slug].name;
+const title = name + ' — ' + cases.T[lang].caseStudy + ' · Luca Tessitore';
+---
+<Base lang={lang} title={title} description={c.tagline} alternates={ROUTES.case(slug)} ogType="article">
+<Case lang={lang} slug={slug} />
+</Base>

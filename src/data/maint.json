@@ -1,0 +1,66 @@
+{
+ "EMAIL": "luke.alphawolf@gmail.com",
+ "LINKEDIN": "https://www.linkedin.com/in/lucatessitoredev/",
+ "T": {
+  "it": {
+   "chip": "Manutenzione in corso",
+   "title1": "Sto aggiornando il sito.",
+   "title2": "Torno tra poco.",
+   "text": "Sto installando una nuova versione di texalphawolf.dev. Il sito tornerà online appena ho finito: non serve fare nulla, ricarica la pagina più tardi.",
+   "back": "Ritorno previsto",
+   "working": "Aggiornamento in corso",
+   "reach": "// nel frattempo mi trovi qui",
+   "now": "pubblicazione della nuova versione…",
+   "thanks": "Grazie per la pazienza.",
+   "subject": "Contatto da texalphawolf.dev",
+   "loc": "it_IT",
+   "at": "verso le ",
+   "steps": [
+    "backup dei contenuti",
+    "build del sito",
+    "controlli di sicurezza",
+    "test dei link"
+   ]
+  },
+  "en": {
+   "chip": "Maintenance in progress",
+   "title1": "Updating the site.",
+   "title2": "Back shortly.",
+   "text": "I’m installing a new version of texalphawolf.dev. The site will be back as soon as I’m done: nothing to do on your side, just reload the page later.",
+   "back": "Expected back",
+   "working": "Update in progress",
+   "reach": "// meanwhile you can reach me here",
+   "now": "deploying the new version…",
+   "thanks": "Thanks for your patience.",
+   "subject": "Contact from texalphawolf.dev",
+   "loc": "en_US",
+   "at": "around ",
+   "steps": [
+    "content backup",
+    "site build",
+    "security checks",
+    "link tests"
+   ]
+  },
+  "de": {
+   "chip": "Wartung läuft",
+   "title1": "Die Seite wird aktualisiert.",
+   "title2": "Gleich wieder da.",
+   "text": "Ich installiere gerade eine neue Version von texalphawolf.dev. Die Seite ist wieder online, sobald ich fertig bin: du musst nichts tun, lade die Seite einfach später neu.",
+   "back": "Voraussichtlich zurück",
+   "working": "Aktualisierung läuft",
+   "reach": "// bis dahin erreichst du mich hier",
+   "now": "neue Version wird veröffentlicht …",
+   "thanks": "Danke für deine Geduld.",
+   "subject": "Kontakt über texalphawolf.dev",
+   "loc": "de_DE",
+   "at": "gegen ",
+   "steps": [
+    "Backup der Inhalte",
+    "Build der Seite",
+    "Sicherheitsprüfungen",
+    "Link-Tests"
+   ]
+  }
+ }
+}

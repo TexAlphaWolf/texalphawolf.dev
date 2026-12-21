@@ -1,0 +1,14 @@
+# dipendenze e build
+node_modules/
+dist/
+.astro/
+
+# Cloudflare / wrangler in locale
+.wrangler/
+.dev.vars
+
+# segreti e file di sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db

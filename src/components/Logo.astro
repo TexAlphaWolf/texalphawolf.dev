@@ -1,0 +1,7 @@
+---
+const { href = '/', suffix = '' } = Astro.props;
+---
+<a href={href} class="mono" style="color: #F1F4F9; font-weight: 500; font-size: 15px; display: flex; align-items: center; gap: 10px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6FD3F7" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l4 5h8l4-5v9l-3 6-5 3-5-3-3-6z"></path><path d="M9 12.5l1.5 1M15 12.5l-1.5 1M10.5 17h3" stroke="#A78BFA"></path></svg>
+<span>texalphawolf<span style="color: #6FD3F7">.dev</span>{suffix && <span class="hide-sm" style="color: #8E9BAE">{suffix}</span>}</span>
+</a>

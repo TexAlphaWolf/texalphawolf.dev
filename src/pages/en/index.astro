@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { ROUTES } from '../../lib/i18n.js';
+import { HOME_META } from '../../lib/meta.js';
+const lang = 'en';
+---
+<Base lang={lang} title={HOME_META[lang].title} description={HOME_META[lang].description} alternates={ROUTES.home}>
+
+<Home lang={lang} />
+</Base>

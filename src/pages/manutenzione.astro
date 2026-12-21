@@ -1,0 +1,89 @@
+---
+// Pagina di manutenzione: la mostra functions/_middleware.js (con stato HTTP 503) quando la manutenzione è accesa.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import mt from '../data/maint.json';
+import { LANGS, gmailUrl } from '../lib/i18n.js';
+const SOON = { it: 'a breve', en: 'soon', de: 'in Kürze' };
+---
+<Base lang="it" title="Manutenzione — texalphawolf.dev" description="Il sito è in manutenzione · Maintenance in progress · Wartung läuft" noindex>
+<style is:global>
+.pulse { position: relative; }
+.pulse::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #F9C97A; animation: ring 1.8s ease-out infinite; }
+@keyframes ring { from { opacity: .8; transform: scale(.5); } to { opacity: 0; transform: scale(1.6); } }
+.log { animation: show .35s ease backwards; }
+@keyframes show { from { opacity: 0; transform: translateX(-6px); } }
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(111,211,247,.25); border-top-color: #6FD3F7; border-radius: 50%; animation: rot .9s linear infinite; vertical-align: -1px; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.bar { position: relative; height: 6px; border-radius: 999px; background: #1C2433; overflow: hidden; }
+.bar::after { content: ''; position: absolute; inset: 0; width: 38%; border-radius: inherit; background: linear-gradient(90deg, #6FD3F7, #A78BFA); animation: slidebar 2.4s ease-in-out infinite; }
+@keyframes slidebar { 0% { transform: translateX(-100%); } 100% { transform: translateX(270%); } }
+.chip { transition: border-color .2s, background .2s, color .2s; }
+.chip:hover { border-color: #6FD3F7; background: #141B2B; color: #F1F4F9; }
+</style>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background-color: #0A0D14; background-image: radial-gradient(640px circle at 28% 35%, rgba(249,201,122,.07), transparent 60%), radial-gradient(700px circle at 75% 60%, rgba(111,211,247,.07), transparent 60%), radial-gradient(circle, #1E2738 1px, transparent 1.4px); background-size: 100% 100%, 100% 100%, 22px 22px">
+<header style="border-bottom: 1px solid #1C2433; background: rgba(10, 13, 20, 0.78)">
+<nav aria-label="Menu" style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between">
+<Logo href="/" />
+<div class="langs" role="group" aria-label="Lingua / Language / Sprache">
+{LANGS.map((l) => <button type="button" data-pick-lang={l} aria-pressed={l === 'it' ? 'true' : 'false'} class="mono" style="min-width: 44px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 500">{l.toUpperCase()}</button>)}
+</div>
+</nav>
+</header>
+
+{LANGS.map((l) => {
+  const t = mt.T[l];
+  return (
+  <main id={l === 'it' ? 'main' : undefined} data-l={l} lang={l} hidden={l !== 'it'} style="flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 1 1 480px; min-width: 0">
+      <p class="mono in" style="margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 12px; border-radius: 999px; border: 1px solid rgba(249,201,122,.35); background: rgba(249,201,122,.08); color: #F9C97A; font-size: 13px">
+        <span class="pulse" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F9C97A"></span>{t.chip}</p>
+      <h1 class="h in" style="margin: 22px 0 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; animation-delay: .08s">{t.title1}<br><span style="background: linear-gradient(120deg, #6FD3F7, #A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent">{t.title2}</span></h1>
+      <p class="in" style="margin: 18px 0 0; max-width: 520px; font-size: 18px; color: #A9B5C6; animation-delay: .16s">{t.text}</p>
+      <div class="in" style="margin-top: 30px; max-width: 460px; animation-delay: .24s">
+        <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 14px">
+          <span style="color: #A9B5C6">{t.back}</span>
+          <span class="mono" data-eta data-at={t.at} data-locale={l} style="color: #F1F4F9">{SOON[l]}</span>
+        </div>
+        <div class="bar" role="progressbar" aria-label={t.working}></div>
+      </div>
+      <p class="mono in" style="margin: 36px 0 12px; font-size: 13px; color: #8E9BAE; animation-delay: .3s">{t.reach}</p>
+      <div class="in" style="display: flex; flex-wrap: wrap; gap: 10px; animation-delay: .34s">
+        <a href={gmailUrl(mt.EMAIL, t.subject)} target="_blank" rel="noopener" class="chip" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3548; background: #111724; color: #A9B5C6; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email</a>
+        <a href={mt.LINKEDIN + '?locale=' + t.loc} target="_blank" rel="noopener" class="chip" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3548; background: #111724; color: #A9B5C6; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"></path></svg>LinkedIn</a>
+        <a href="https://github.com/TexAlphaWolf" target="_blank" rel="noopener" class="chip" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A3548; background: #111724; color: #A9B5C6; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="in" style="flex: 1 1 420px; min-width: 0; animation-delay: .3s">
+      <div style="background: #111724; border: 1px solid #1C2433; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9)">
+        <div style="display: flex; gap: 6px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #1C2433">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #F38BA8"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #F9C97A"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #7EE0A8"></span>
+          <span class="mono" style="margin-left: 10px; font-size: 12px; color: #8E9BAE">deploy.log</span>
+        </div>
+        <div class="mono" style="padding: 20px 22px; font-size: 13.5px; line-height: 1.9; color: #C9D3E0">
+          <div class="log" style="animation-delay: .4s"><span style="color: #7EE0A8">tex@dev:~$</span> ./deploy.sh --maintenance</div>
+          {t.steps.map((s, i) => <div class="log" style={`animation-delay: ${(0.9 + i * 0.55).toFixed(2)}s`}><span style="color: #7EE0A8">✓</span> {s}</div>)}
+          <div class="log" style="animation-delay: 3.2s"><span class="spin" aria-hidden="true"></span> <span style="color: #6FD3F7">{t.now}</span></div>
+        </div>
+      </div>
+      <p class="mono" style="margin: 16px 2px 0; font-size: 12px; color: #8E9BAE">HTTP 503 · Retry-After</p>
+    </div>
+  </main>
+  );
+})}
+
+<footer style="border-top: 1px solid #1C2433">
+<div class="mono" style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8E9BAE">
+<span>© 2026 Luca Tessitore</span>
+{LANGS.map((l) => <span data-l={l} hidden={l !== 'it'}>{mt.T[l].thanks}</span>)}
+</div>
+</footer>
+</div>
+<script>
+import '../scripts/multilang.js';
+import '../scripts/maint.js';
+</script>
+</Base>

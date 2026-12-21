@@ -1,0 +1,56 @@
+# texalphawolf.dev
+
+Source of my personal developer site: projects, case studies, my free computer science and cybersecurity handbook, CV and contact.
+Built with [Astro](https://astro.build) as a fully static site and hosted on Cloudflare Pages.
+
+## Highlights
+
+- Three languages with their own URLs: Italian (`/`), English (`/en/`), German (`/de/`), with `hreflang` and a sitemap.
+- No third-party requests: fonts are self-hosted, no trackers, no cookies (only Cloudflare Web Analytics, which is cookieless).
+- Strict security headers (`public/_headers`): CSP without inline scripts, HSTS, COOP/CORP, no framing.
+- Latest GitHub releases are fetched at build time, with a built-in fallback list.
+- Hidden terminal on the home page: press `/`.
+- Maintenance mode toggled from Cloudflare KV, without redeploying (`functions/_middleware.js`).
+
+## Run locally
+
+```bash
+npm ci
+npm run dev       # http://localhost:4321
+npm run build     # output in dist/
+npm run preview
+```
+
+Requires Node.js 22.23.4 or newer.
+
+## Structure
+
+| Path | What it holds |
+| --- | --- |
+| `src/pages/` | Routes: home, handbook, case studies (IT/EN/DE), 404, maintenance page |
+| `src/components/` | Page sections, language switcher, terminal |
+| `src/data/` | All texts and project data in JSON |
+| `src/scripts/` | Client-side behaviour (no inline scripts) |
+| `public/` | Static files: CVs, icons, `_headers`, `_redirects`, `robots.txt`, `security.txt` |
+| `functions/_middleware.js` | Maintenance mode (Cloudflare Pages Functions) |
+
+## Deploy (Cloudflare Pages)
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node version: read from `.node-version`
+- Optional environment variable `GITHUB_TOKEN` (read-only, public repositories) to raise the GitHub API limit during the build.
+
+### Maintenance mode
+
+Bindings in the Pages project settings:
+
+- KV namespace bound as `MAINT`
+- Secret `MAINT_BYPASS`: opening any page with `?bypass=<secret>` shows the real site for 8 hours
+
+Turn it on by setting the KV key `state` to `{"on": true, "until": "2026-12-21T21:00:00+01:00"}` and off with `{"on": false}`. While it is on, every page answers `503` with a `Retry-After` header.
+
+## License
+
+Code, texts, images and CVs in this repository are © Luca Tessitore, all rights reserved.
+The handbook has its own license (CC BY-NC-SA 4.0) in [its repository](https://github.com/TexAlphaWolf/Computer-Science-and-Cybersecurity).

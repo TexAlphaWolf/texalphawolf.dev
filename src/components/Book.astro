@@ -1,0 +1,211 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import book from '../data/book.json';
+import { ROUTES, safeJson } from '../lib/i18n.js';
+
+const { lang } = Astro.props;
+const t = book.T[lang];
+const VERSION = 'v1.0.0';
+const showNote = true; // nota sulla realizzazione con l'aiuto dell'IA: false per nasconderla
+const statColors = ['#6FD3F7', '#A78BFA', '#7EE0A8', '#F9C97A'];
+const titles = lang === 'it' ? book.CH_IT : book.CH_EN;
+const apps = lang === 'it' ? book.APP_IT : book.APP_EN;
+const chapters = titles.map((x, i) => ({ num: (i + 1 < 10 ? '0' : '') + (i + 1), title: x }))
+  .concat(apps.map((x, i) => ({ num: 'ABCD'[i], title: t.app + ' — ' + x })));
+const dIt = { label: 'Italiano', url: book.BASE + book.FILE_IT, hl: 'it' };
+const dEn = { label: 'English', url: book.BASE + book.FILE_EN, hl: 'en' };
+const downloads = lang === 'it' ? [dIt, dEn] : [dEn, dIt];
+const btnP = 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 10px; background: #6FD3F7; color: #04121C; font-weight: 600; font-size: 17px';
+const btnS = 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 10px; border: 1px solid #6FD3F7; color: #F1F4F9; font-weight: 600; font-size: 17px';
+const formData = { to: book.EMAIL_TO, types: t.types, mail: t.mail, version: VERSION, copy: t.copy, copied: t.copied };
+const home = ROUTES.home[lang];
+---
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(10, 13, 20, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #1C2433">
+<nav aria-label="Menu" style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between">
+<Logo href={home} suffix={t.slug} />
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; font-size: 15px">
+<a href="#scarica" class="nav-a hide-sm">{t.nDl}</a>
+<a href="#indice" class="nav-a hide-sm">{t.nIdx}</a>
+<a href="#licenza" class="nav-a hide-sm">{t.nLic}</a>
+<a href="#segnalazioni" class="nav-a hide-sm">{t.nRep}</a>
+<a href={home} class="nav-a">← Home</a>
+<LangSwitch lang={lang} links={ROUTES.book} />
+</div>
+</nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section style="background-color: #0A0D14; background-image: radial-gradient(640px circle at 75% 35%, rgba(167,139,250,.12), transparent 60%), radial-gradient(circle, #1E2738 1px, transparent 1.4px); background-size: 100% 100%, 22px 22px">
+<div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 540px; min-width: 0">
+<p class="mono in" style="margin: 0 0 18px; font-size: 14px; color: #A78BFA">{t.prompt}</p>
+<h1 class="h in" style="margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; animation-delay: .08s">{t.title}</h1>
+<p class="h in" style="margin: 12px 0 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: #A9B5C6; animation-delay: .14s">{t.sub}</p>
+<p class="in" style="margin: 24px 0 0; max-width: 600px; font-size: 18px; color: #A9B5C6; animation-delay: .2s">{t.lead}</p>
+<div class="in" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; animation-delay: .26s">
+<a href="#scarica" class="btn btn-p" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #6FD3F7; color: #04121C; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+{t.bDl}</a>
+<a href="#indice" class="btn btn-g" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #2A3548; color: #F1F4F9; font-weight: 500">{t.bIdx}</a>
+</div>
+<div class="in" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; max-width: 600px; animation-delay: .32s">
+{t.stats.map((x, i) => (
+  <div><p class="h" style={`margin: 0; font-size: 30px; font-weight: 700; color: ${statColors[i]}`}>{x[0]}</p><p style="margin: 0; font-size: 14px; color: #8E9BAE">{x[1]}</p></div>
+))}
+</div>
+</div>
+<div class="in" style="flex: 1 1 280px; display: flex; justify-content: center; animation-delay: .3s">
+<div class="cover" role="img" aria-label={t.coverAlt} style="position: relative; width: 300px; max-width: 100%; height: 420px; border-radius: 6px 14px 14px 6px; background: linear-gradient(160deg, #141B2B 0%, #0D111A 70%); border: 1px solid #2A3548; box-shadow: -10px 0 0 -4px #1C2433, 0 40px 80px -30px rgba(0,0,0,.95); overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, #06080D, #141B2B)"></div>
+<div aria-hidden="true" class="mono" style="position: absolute; left: 34px; top: 30px; right: 20px; font-size: 10px; line-height: 1.7; color: #26314A; white-space: pre">{'for ip in suspects:\n    if score(ip) > 0.9:\n        block(ip)\n        log.alert(ip)'}</div>
+<div style="position: absolute; left: 34px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 8px">
+<span style="width: 40px; height: 3px; background: linear-gradient(90deg, #6FD3F7, #A78BFA)"></span>
+<span class="h" style="font-size: 26px; line-height: 1.1; font-weight: 700">{t.coverTitle}</span>
+<span style="font-size: 13px; color: #A9B5C6">{t.coverSub}</span>
+<span class="mono" style="margin-top: 14px; font-size: 12px; color: #6FD3F7">Luca Tessitore</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTENUTI -->
+<section style="border-top: 1px solid #1C2433; background: #0D111A">
+<div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px">
+<p class="mono rv" style="margin: 0; font-size: 14px; color: #A78BFA">{t.fEye}</p>
+<h2 class="h rv" style="margin: 8px 0 32px; font-size: 38px; font-weight: 700">{t.fTitle}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+{t.features.map((f, i) => (
+  <div class="tile rv" style="padding: 22px; background: #111724; border: 1px solid #1C2433; border-radius: 14px">
+    <p class="mono" style={`margin: 0; font-size: 12px; color: ${book.COLORS[i]}`}>0{i + 1}</p>
+    <p class="h" style="margin: 6px 0 4px; font-size: 18px; font-weight: 600">{f[0]}</p>
+    <p style="margin: 0; font-size: 14px; color: #A9B5C6">{f[1]}</p>
+  </div>
+))}
+</div>
+</div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="scarica" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; padding: clamp(22px, 4vw, 36px); border-radius: 18px; background: #111724; border: 1px solid #2A3548">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="mono" style="margin: 0; font-size: 13px; color: #6FD3F7">{VERSION} · PDF · IT 43,5 MB · EN 44,5 MB</p>
+<h2 class="h" style="margin: 8px 0 8px; font-size: 32px; font-weight: 700">{t.dTitle}</h2>
+<p style="margin: 0; color: #A9B5C6; font-size: 15px">{t.dText}</p>
+{[['IT', book.SHA_IT], ['EN', book.SHA_EN]].map((h) => (
+  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+    <span class="mono" style="font-size: 12px; color: #8E9BAE">SHA-256 {h[0]}</span>
+    <code class="mono" style="font-size: 12px; color: #C9D3E0; background: #0D111A; border: 1px solid #1C2433; border-radius: 6px; padding: 4px 8px; overflow-wrap: anywhere">{h[1]}</code>
+    <button type="button" data-copy={h[1]} style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A3548; background: transparent; color: #A9B5C6; font: 500 13px 'Inter Variable', Inter, sans-serif; cursor: pointer">{t.copy}</button>
+  </div>
+))}
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 0 1 260px">
+{downloads.map((d, i) => (
+  <a href={d.url} hreflang={d.hl} class="btn" style={i === 0 ? btnP : btnS}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+    {d.label}</a>
+))}
+<a href={book.REPO + '/releases'} target="_blank" rel="noopener" class="btn btn-g" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #2A3548; color: #F1F4F9; font-size: 14px">{t.dAll}</a>
+</div>
+</div>
+</section>
+
+<!-- INDICE -->
+<section id="indice" data-index style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 80px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px">
+<div>
+<p class="mono" style="margin: 0; font-size: 14px; color: #A78BFA">{t.iEye}</p>
+<h2 class="h" style="margin: 8px 0 0; font-size: 38px; font-weight: 700">{t.iTitle}</h2>
+{lang === 'de' && <p style="margin: 6px 0 0; font-size: 14px; color: #8E9BAE">{t.iNote}</p>}
+</div>
+<label style="flex: 0 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #8E9BAE">{t.iSearch}
+<input type="search" class="fld" data-i-search placeholder={t.iPh} autocomplete="off">
+</label>
+</div>
+<ol lang={lang === 'de' ? 'en' : undefined} style="list-style: none; margin: 0; padding: 0; border: 1px solid #1C2433; border-radius: 14px; overflow: hidden; background: #111724">
+{chapters.map((c) => (
+  <li class="row" data-ch={c.num.replace(/^0/, '').toLowerCase()} data-text={c.title.toLowerCase()} style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #1C2433">
+    <span class="mono" style="font-size: 13px; color: #6FD3F7">{c.num}</span>
+    <span style="font-size: 15px">{c.title}</span>
+  </li>
+))}
+</ol>
+<p data-i-none hidden style="margin: 16px 0 0; color: #A9B5C6">{t.iNone}</p>
+<button type="button" data-i-more hidden data-more={t.iMore} data-less={t.iLess} style="margin-top: 16px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #2A3548; background: transparent; color: #F1F4F9; font: 500 14px 'Inter Variable', Inter, sans-serif; cursor: pointer">{t.iMore}</button>
+</section>
+
+<!-- LICENZA + NOTA -->
+<section id="licenza" style="border-top: 1px solid #1C2433; background: #0D111A">
+<div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<div class="rv" style="padding: 28px; background: #111724; border: 1px solid #1C2433; border-radius: 14px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #A78BFA">{t.lEye}</p>
+<h2 class="h" style="margin: 8px 0 12px; font-size: 26px; font-weight: 700">CC BY-NC-SA 4.0</h2>
+<p style="margin: 0 0 12px; color: #A9B5C6; font-size: 15px">{t.lIntro}</p>
+<ul style="margin: 0 0 16px; padding-left: 20px; color: #A9B5C6; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
+{t.terms.map((x) => <li><span style="color: #F1F4F9">{x[0]}</span>: {x[1]}</li>)}
+</ul>
+<p style="margin: 0 0 16px; color: #A9B5C6; font-size: 15px">{t.lCode}</p>
+<a href={'https://creativecommons.org/licenses/by-nc-sa/4.0/' + t.lUrl} target="_blank" rel="noopener license" style="font-weight: 500">{t.lLink}</a>
+</div>
+{showNote && (
+  <div class="rv" style="padding: 28px; background: #111724; border: 1px solid #1C2433; border-radius: 14px">
+    <p class="mono" style="margin: 0; font-size: 14px; color: #A78BFA">{t.nEye}</p>
+    <h2 class="h" style="margin: 8px 0 12px; font-size: 26px; font-weight: 700">{t.nTitle}</h2>
+    <p style="margin: 0 0 12px; color: #A9B5C6; font-size: 15px">{t.nText1}</p>
+    <p style="margin: 0; color: #A9B5C6; font-size: 15px">{t.nText2}</p>
+  </div>
+)}
+</div>
+</section>
+
+<!-- SEGNALAZIONI -->
+<section id="segnalazioni" style="max-width: 820px; margin: 0 auto; padding: 88px 24px 96px">
+<p class="mono rv" style="margin: 0; font-size: 14px; color: #A78BFA">{t.rEye}</p>
+<h2 class="h rv" style="margin: 8px 0 8px; font-size: 38px; font-weight: 700">{t.rTitle}</h2>
+<p class="rv" style="margin: 0 0 32px; color: #A9B5C6; font-size: 17px">{t.rText}</p>
+<form data-report class="rv" style="display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 4vw, 28px); background: #111724; border: 1px solid #1C2433; border-radius: 16px">
+<div role="group" aria-label={t.rTypeLabel} style="display: flex; flex-wrap: wrap; gap: 8px">
+{t.types.map((label, i) => <button type="button" class="pill violet" data-type={i} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #A9B5C6">{t.rChap}
+<input class="fld" name="chap" inputmode="numeric" placeholder="12" autocomplete="off">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #A9B5C6">{t.rPage}
+<input class="fld" name="page" inputmode="numeric" placeholder="340" autocomplete="off">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #A9B5C6">{t.rWho}
+<input class="fld" name="who" placeholder={t.rWhoPh} autocomplete="name">
+</label>
+</div>
+<div role="group" aria-label={t.rEdition} style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 14px; color: #A9B5C6; margin-right: 4px">{t.rEdition}</span>
+{['IT', 'EN'].map((e) => <button type="button" class="pill violet" data-edition={e} aria-pressed={(lang === 'it' ? 'IT' : 'EN') === e ? 'true' : 'false'}>{e === 'IT' ? 'Italiano' : 'English'}</button>)}
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #A9B5C6">{t.rDesc}
+<textarea class="fld" name="desc" rows="6" required placeholder={t.rDescPh} style="resize: vertical; line-height: 1.5"></textarea>
+</label>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-size: 13px; color: #8E9BAE; max-width: 420px">{t.rHelp} <a href={'mailto:' + book.EMAIL_TO}>{book.EMAIL_TO}</a></p>
+<button type="submit" data-send class="btn" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; font: 600 16px 'Inter Variable', Inter, sans-serif; cursor: pointer; background: #6FD3F7; color: #04121C">{t.rSend} →</button>
+</div>
+</form>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #1C2433">
+<div class="mono" style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8E9BAE">
+<span>© 2026 Luca Tessitore · CC BY-NC-SA 4.0</span>
+<a href={home} style="color: #8E9BAE">texalphawolf.dev</a>
+</div>
+</footer>
+
+<script type="application/json" id="report-data" set:html={safeJson(formData)}></script>
+<script>
+import '../scripts/common.js';
+import '../scripts/book.js';
+</script>

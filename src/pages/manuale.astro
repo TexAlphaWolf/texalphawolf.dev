@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Book from '../components/Book.astro';
+import { ROUTES } from '../lib/i18n.js';
+import { BOOK_META } from '../lib/meta.js';
+const lang = 'it';
+---
+<Base lang={lang} title={BOOK_META[lang].title} description={BOOK_META[lang].description} alternates={ROUTES.book}>
+<Book lang={lang} />
+</Base>

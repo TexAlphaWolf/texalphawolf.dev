@@ -1,0 +1,1079 @@
+{
+ "EMAIL": "luke.alphawolf@gmail.com",
+ "LINKEDIN": "https://www.linkedin.com/in/lucatessitoredev/",
+ "LI_LOCALE": {
+  "it": "it_IT",
+  "en": "en_US",
+  "de": "de_DE"
+ },
+ "FORMS": {
+  "it": "https://forms.gle/9BisQPgooqt9fCro8",
+  "en": "https://forms.gle/BHKn5mUJcQb35ehp8",
+  "de": "https://forms.gle/wBndFykbiuU3T6Av8"
+ },
+ "CODE": "# sec-mini-siem · detect.py\nfrom collections import Counter\n\ndef detect_bruteforce(events, limit=5):\n    fails = Counter(\n        e.src_ip for e in events\n        if e.action == \"login_failed\"\n    )\n    return [ip for ip, n in fails.items()\n            if n >= limit]\n\nfor ip in detect_bruteforce(load(\"auth.log\")):\n    alert(f\"brute force from {ip}\")\n    block(ip, minutes=30)\n\n# texalphawolf.dev · happy hunting",
+ "T": {
+  "it": {
+   "rEye": "// ultime release",
+   "rTitle": "Appena rilasciato",
+   "rNote": "Aggiornato da GitHub a ogni pubblicazione",
+   "rPre": "pre-release",
+   "termOpen": "Apri il terminale",
+   "termClose": "Chiudi il terminale",
+   "termTitle": "Terminale",
+   "termInput": "Comando",
+   "termFoot": ">_ premi / per il terminale",
+   "nav0": "Progetti",
+   "nav1": "Esperienza",
+   "nav2": "Formazione",
+   "nav3": "Contatti",
+   "nav4": "Manuale",
+   "lead": "Sviluppatore ·",
+   "roles": [
+    "Cyber Security",
+    "Reti",
+    "Data & Infra"
+   ],
+   "bio": "Costruisco strumenti che girano davvero: bot, pipeline di dati, laboratori di sicurezza e il mio home server. Vengo dall’ingegneria del suono, sono passato per la rete del Conservatorio e il red/blue team in UniCredit, e oggi studio Ingegneria Informatica al Politecnico di Milano.",
+   "cta": "Guarda i progetti",
+   "hint": "Muovi il mouse: il codice si scrive da solo",
+   "pEye": "// progetti",
+   "pTitle": "In evidenza",
+   "fTicket": "Bot Discord per i ticket di supporto: trascrizioni HTML, notifiche Telegram, statistiche, valutazioni, tipi personalizzati e tre lingue. V3 in beta con dashboard web.",
+   "fRadio": "Bot musicale per Discord: ricerca con scelta del risultato giusto, coda, filtri, radio da tutto il mondo e libreria personale via Navidrome. La V2 è una Discord Activity con testi sincronizzati.",
+   "fAx": "Archiviatore compresso e cifrato con formato proprio .axc: deduplicazione, zstd, XChaCha20-Poly1305 e Argon2id, firma Ed25519, più chiavi d’accesso e recovery record Reed-Solomon. CLI e GUI.",
+   "mEye": "// manuale",
+   "mTitle": "Informatica e Cybersecurity",
+   "mCover": "Informatica e Cybersecurity",
+   "mText": "Il manuale gratuito che ho scritto per studiare e insegnare: dalle basi dell’informatica alla sicurezza di reti, sistemi e cloud, con esempi, esercizi, laboratori e indicazioni per i docenti.",
+   "mStats": "1.025 pagine · 43 capitoli · IT · EN · CC BY-NC-SA",
+   "mBtn": "Scarica il PDF",
+   "mMore": "Scopri il manuale",
+   "byArea": "Portfolio per area",
+   "all": "Tutti",
+   "pSearch": "Cerca tra i progetti",
+   "pPh": "es. firewall, Grafana, Rust…",
+   "pMore": "Mostra tutti i {n} progetti",
+   "pLess": "Mostra meno",
+   "pNone": "Nessun progetto trovato.",
+   "pCount": "{n} progetti pubblici su GitHub",
+   "deep": "Approfondimento",
+   "cvEye": "// cv e certificazioni",
+   "cvTitle": "CV, certificazioni e volontariato",
+   "cvCard": "Curriculum vitae",
+   "cvText": "Una pagina con esperienze, formazione, competenze e progetti. Disponibile in italiano, inglese e tedesco.",
+   "certEye": "CERTIFICAZIONE · FEB 2026",
+   "certOrg": "Croce Rossa Italiana",
+   "certNext": "Certificazioni IT in arrivo",
+   "volEye": "VOLONTARIATO",
+   "volTitle": "Croce Rossa Italiana",
+   "volText": "Soccorritore volontario su ambulanze medicalizzate: lavoro di squadra, procedure precise e sangue freddo sotto pressione.",
+   "eEye": "// esperienza",
+   "eTitle": "Dove ho lavorato",
+   "jobs": [
+    [
+     "Docente di Tecnologia",
+     "Liceo Piero Gobetti, Omegna"
+    ],
+    [
+     "Apprendistato Cyber Security",
+     "UniCredit, Milano — red team e blue team"
+    ],
+    [
+     "Network Manager",
+     "Conservatorio di Novara — a contratto durante gli studi"
+    ]
+   ],
+   "sEye": "// formazione",
+   "sTitle": "Studi e lingue",
+   "now": "IN CORSO",
+   "deg1": "Laurea in Ingegneria Informatica",
+   "deg2": "Diploma accademico in Ingegneria del Suono",
+   "cons": "Conservatorio di Novara",
+   "langT": "LINGUE",
+   "spoken": [
+    [
+     "Italiano",
+     "madrelingua"
+    ],
+    [
+     "Inglese",
+     "C1"
+    ],
+    [
+     "Tedesco",
+     "B1"
+    ],
+    [
+     "Francese",
+     "B1"
+    ]
+   ],
+   "cEye": "// contatti",
+   "cTitle": "Lavoriamo insieme?",
+   "cText": "Sono aperto a ruoli in cyber security, reti e sviluppo. Scegli il canale che preferisci.",
+   "write": "Scrivimi una email",
+   "subject": "Contatto dal sito texalphawolf.dev",
+   "formSub": "Compila il modulo, ti rispondo presto",
+   "liSub": "Profilo ed esperienze professionali",
+   "ghSub": "Codice e progetti pubblici",
+   "foot": "Arona, Italia · texalphawolf.dev",
+   "desc": [
+    "Mini SIEM: raccolta log, regole di rilevamento e alert.",
+    "Analisi degli header email per individuare spoofing e phishing.",
+    "Analisi di regole firewall e ACL: conflitti, ridondanze, rischi.",
+    "Monitoraggio 24/7 delle fughe di dati personali: controlla ogni 24 ore leak e data breach online e invia un report su Telegram.",
+    "Inventario e monitoraggio dei dispositivi di rete, notifiche Telegram.",
+    "Pianificatore IPv4 con VLSM e gestione indirizzi (IPAM).",
+    "Pipeline del traffico di rete da pcap e NetFlow/IPFIX su ClickHouse e Grafana.",
+    "Pipeline su open data reali ISTAT e Regione Piemonte.",
+    "Stack Prometheus, Alertmanager e Grafana con alert su Telegram.",
+    "Gestione leggera dell’infrastruttura di un data center (DCIM).",
+    "Estensione per browser che blocca la sezione Segnalibri di X."
+   ]
+  },
+  "en": {
+   "rEye": "// latest releases",
+   "rTitle": "Just shipped",
+   "rNote": "Updated from GitHub on every publish",
+   "rPre": "pre-release",
+   "termOpen": "Open the terminal",
+   "termClose": "Close the terminal",
+   "termTitle": "Terminal",
+   "termInput": "Command",
+   "termFoot": ">_ press / for the terminal",
+   "nav0": "Projects",
+   "nav1": "Experience",
+   "nav2": "Education",
+   "nav3": "Contact",
+   "nav4": "Handbook",
+   "lead": "Developer ·",
+   "roles": [
+    "Cyber Security",
+    "Networking",
+    "Data & Infra"
+   ],
+   "bio": "I build tools that actually run: bots, data pipelines, security labs and my own home server. I come from sound engineering, managed the network at the Novara Conservatory, worked on red and blue teams at UniCredit, and I’m now studying Computer Engineering at Politecnico di Milano.",
+   "cta": "See my projects",
+   "hint": "Move your mouse: the code writes itself",
+   "pEye": "// projects",
+   "pTitle": "Featured",
+   "fTicket": "Discord support-ticket bot: HTML transcripts, Telegram notifications, stats, ratings, custom ticket types and three languages. V3 in beta with a web dashboard.",
+   "fRadio": "Discord music bot: search with pick-the-right-result, queue, filters, radio stations from around the world and a personal library via Navidrome. V2 is a Discord Activity with synced lyrics.",
+   "fAx": "Compressed, encrypted archiver with its own .axc format: deduplication, zstd, XChaCha20-Poly1305 and Argon2id, Ed25519 signatures, multiple access keys and Reed-Solomon recovery records. CLI and GUI.",
+   "mEye": "// handbook",
+   "mTitle": "Computer Science and Cybersecurity",
+   "mCover": "Computer Science and Cybersecurity",
+   "mText": "The free handbook I wrote for learning and teaching: from the foundations of computer science to the security of networks, systems and the cloud, with examples, exercises, labs and notes for teachers.",
+   "mStats": "1,025 pages · 43 chapters · EN · IT · CC BY-NC-SA",
+   "mBtn": "Download the PDF",
+   "mMore": "About the handbook",
+   "byArea": "Portfolio by area",
+   "all": "All",
+   "pSearch": "Search the projects",
+   "pPh": "e.g. firewall, Grafana, Rust…",
+   "pMore": "Show all {n} projects",
+   "pLess": "Show less",
+   "pNone": "No project found.",
+   "pCount": "{n} public projects on GitHub",
+   "deep": "Case study",
+   "cvEye": "// cv and certifications",
+   "cvTitle": "CV, certifications and volunteering",
+   "cvCard": "Curriculum vitae",
+   "cvText": "One page with experience, education, skills and projects. Available in English, Italian and German.",
+   "certEye": "CERTIFICATION · FEB 2026",
+   "certOrg": "Italian Red Cross",
+   "certNext": "IT certifications coming",
+   "volEye": "VOLUNTEERING",
+   "volTitle": "Italian Red Cross",
+   "volText": "Volunteer rescuer on physician-staffed ambulances: teamwork, precise procedures and a cool head under pressure.",
+   "eEye": "// experience",
+   "eTitle": "Where I’ve worked",
+   "jobs": [
+    [
+     "Technology teacher",
+     "Liceo Piero Gobetti, Omegna"
+    ],
+    [
+     "Cyber Security apprenticeship",
+     "UniCredit, Milan — red team and blue team"
+    ],
+    [
+     "Network Manager",
+     "Novara Conservatory — contract role during my studies"
+    ]
+   ],
+   "sEye": "// education",
+   "sTitle": "Studies & languages",
+   "now": "IN PROGRESS",
+   "deg1": "Bachelor’s in Computer Engineering",
+   "deg2": "Bachelor’s in Sound Engineering",
+   "cons": "Novara Conservatory",
+   "langT": "LANGUAGES",
+   "spoken": [
+    [
+     "Italian",
+     "native"
+    ],
+    [
+     "English",
+     "C1"
+    ],
+    [
+     "German",
+     "B1"
+    ],
+    [
+     "French",
+     "B1"
+    ]
+   ],
+   "cEye": "// contact",
+   "cTitle": "Let’s work together?",
+   "cText": "I’m open to roles in cyber security, networking and development. Pick the channel you prefer.",
+   "write": "Send me an email",
+   "subject": "Contact from texalphawolf.dev",
+   "formSub": "Fill in the form, I’ll get back to you soon",
+   "liSub": "Profile and professional experience",
+   "ghSub": "Code and public projects",
+   "foot": "Arona, Italy · texalphawolf.dev",
+   "desc": [
+    "Mini SIEM: log collection, detection rules and alerts.",
+    "Email header analysis to spot spoofing and phishing.",
+    "Firewall and ACL rule analysis: conflicts, redundancies, risks.",
+    "24/7 personal data-leak monitoring: checks online leaks and data breaches every 24 hours and sends a Telegram report.",
+    "Network device inventory and monitoring, with Telegram notifications.",
+    "IPv4 planner with VLSM and IP address management (IPAM).",
+    "Network traffic pipeline from pcap and NetFlow/IPFIX into ClickHouse and Grafana.",
+    "Pipeline on real ISTAT and Piedmont Region open data.",
+    "Prometheus, Alertmanager and Grafana stack with Telegram alerts.",
+    "Lightweight data center infrastructure management (DCIM).",
+    "Browser extension that blocks the Bookmarks section on X."
+   ]
+  },
+  "de": {
+   "rEye": "// neueste releases",
+   "rTitle": "Frisch veröffentlicht",
+   "rNote": "Bei jeder Veröffentlichung aus GitHub aktualisiert",
+   "rPre": "Pre-Release",
+   "termOpen": "Terminal öffnen",
+   "termClose": "Terminal schließen",
+   "termTitle": "Terminal",
+   "termInput": "Befehl",
+   "termFoot": ">_ drücke / für das Terminal",
+   "nav0": "Projekte",
+   "nav1": "Erfahrung",
+   "nav2": "Ausbildung",
+   "nav3": "Kontakt",
+   "nav4": "Handbuch",
+   "lead": "Entwickler ·",
+   "roles": [
+    "Cyber Security",
+    "Netzwerke",
+    "Data & Infra"
+   ],
+   "bio": "Ich baue Tools, die wirklich laufen: Bots, Datenpipelines, Security-Labs und meinen eigenen Homeserver. Ich komme aus der Tontechnik, habe das Netzwerk am Konservatorium Novara betreut, im Red und Blue Team bei UniCredit gearbeitet und studiere jetzt Technische Informatik am Politecnico di Milano.",
+   "cta": "Projekte ansehen",
+   "hint": "Bewege die Maus: der Code schreibt sich selbst",
+   "pEye": "// projekte",
+   "pTitle": "Ausgewählt",
+   "fTicket": "Discord-Bot für Support-Tickets: HTML-Transkripte, Telegram-Benachrichtigungen, Statistiken, Bewertungen, eigene Ticket-Typen und drei Sprachen. V3 in der Beta mit Web-Dashboard.",
+   "fRadio": "Musik-Bot für Discord: Suche mit Auswahl des richtigen Treffers, Warteschlange, Filter, Radiosender aus aller Welt und eigene Bibliothek über Navidrome. V2 ist eine Discord Activity mit synchronisierten Songtexten.",
+   "fAx": "Komprimierender, verschlüsselnder Archivierer mit eigenem .axc-Format: Deduplizierung, zstd, XChaCha20-Poly1305 und Argon2id, Ed25519-Signaturen, mehrere Zugangsschlüssel und Reed-Solomon-Wiederherstellung. CLI und GUI.",
+   "mEye": "// handbuch",
+   "mTitle": "Computer Science and Cybersecurity",
+   "mCover": "Computer Science and Cybersecurity",
+   "mText": "Das kostenlose Handbuch, das ich zum Lernen und Lehren geschrieben habe: von den Grundlagen der Informatik bis zur Sicherheit von Netzwerken, Systemen und Cloud, mit Beispielen, Aufgaben, Laboren und Hinweisen für Lehrkräfte. Auf Englisch und Italienisch.",
+   "mStats": "1.025 Seiten · 43 Kapitel · EN · IT · CC BY-NC-SA",
+   "mBtn": "PDF herunterladen",
+   "mMore": "Mehr zum Handbuch",
+   "byArea": "Portfolio nach Bereich",
+   "all": "Alle",
+   "pSearch": "Projekte durchsuchen",
+   "pPh": "z. B. Firewall, Grafana, Rust…",
+   "pMore": "Alle {n} Projekte anzeigen",
+   "pLess": "Weniger anzeigen",
+   "pNone": "Kein Projekt gefunden.",
+   "pCount": "{n} öffentliche Projekte auf GitHub",
+   "deep": "Fallstudie",
+   "cvEye": "// lebenslauf und zertifikate",
+   "cvTitle": "Lebenslauf, Zertifikate und Ehrenamt",
+   "cvCard": "Lebenslauf",
+   "cvText": "Eine Seite mit Erfahrung, Ausbildung, Kenntnissen und Projekten. Auf Deutsch, Englisch und Italienisch.",
+   "certEye": "ZERTIFIKAT · FEB 2026",
+   "certOrg": "Italienisches Rotes Kreuz",
+   "certNext": "IT-Zertifizierungen folgen",
+   "volEye": "EHRENAMT",
+   "volTitle": "Italienisches Rotes Kreuz",
+   "volText": "Ehrenamtlicher Rettungshelfer auf Notarztwagen: Teamarbeit, genaue Abläufe und Ruhe unter Druck.",
+   "eEye": "// erfahrung",
+   "eTitle": "Wo ich gearbeitet habe",
+   "jobs": [
+    [
+     "Techniklehrer",
+     "Liceo Piero Gobetti, Omegna"
+    ],
+    [
+     "Ausbildung Cyber Security",
+     "UniCredit, Mailand — Red Team und Blue Team"
+    ],
+    [
+     "Network Manager",
+     "Konservatorium Novara — befristet neben dem Studium"
+    ]
+   ],
+   "sEye": "// ausbildung",
+   "sTitle": "Studium & Sprachen",
+   "now": "LAUFEND",
+   "deg1": "Bachelor Technische Informatik",
+   "deg2": "Bachelor Tontechnik",
+   "cons": "Konservatorium Novara",
+   "langT": "SPRACHEN",
+   "spoken": [
+    [
+     "Italienisch",
+     "Muttersprache"
+    ],
+    [
+     "Englisch",
+     "C1"
+    ],
+    [
+     "Deutsch",
+     "B1"
+    ],
+    [
+     "Französisch",
+     "B1"
+    ]
+   ],
+   "cEye": "// kontakt",
+   "cTitle": "Zusammenarbeiten?",
+   "cText": "Ich bin offen für Stellen in Cyber Security, Netzwerken und Entwicklung. Wähle den Kanal, der dir passt.",
+   "write": "Schreib mir eine E-Mail",
+   "subject": "Kontakt über texalphawolf.dev",
+   "formSub": "Formular ausfüllen, ich melde mich bald",
+   "liSub": "Profil und Berufserfahrung",
+   "ghSub": "Code und öffentliche Projekte",
+   "foot": "Arona, Italien · texalphawolf.dev",
+   "desc": [
+    "Mini-SIEM: Log-Sammlung, Erkennungsregeln und Alarme.",
+    "Analyse von E-Mail-Headern gegen Spoofing und Phishing.",
+    "Analyse von Firewall- und ACL-Regeln: Konflikte, Redundanzen, Risiken.",
+    "Überwachung persönlicher Datenlecks rund um die Uhr: prüft alle 24 Stunden Leaks und Datenpannen im Netz und sendet einen Bericht per Telegram.",
+    "Inventar und Monitoring von Netzwerkgeräten, mit Telegram-Benachrichtigungen.",
+    "IPv4-Planer mit VLSM und IP-Adressverwaltung (IPAM).",
+    "Pipeline für Netzwerkverkehr aus pcap und NetFlow/IPFIX in ClickHouse und Grafana.",
+    "Pipeline mit echten Open Data von ISTAT und Region Piemont.",
+    "Stack aus Prometheus, Alertmanager und Grafana mit Telegram-Alarmen.",
+    "Schlanke Verwaltung der Rechenzentrums-Infrastruktur (DCIM).",
+    "Browser-Erweiterung, die den Lesezeichen-Bereich auf X sperrt."
+   ]
+  }
+ },
+ "AREAS": {
+  "sec": [
+   "Cyber Security",
+   "#F38BA8"
+  ],
+  "net": [
+   "Network",
+   "#6FD3F7"
+  ],
+  "ana": [
+   "Analytics",
+   "#A78BFA"
+  ],
+  "dc": [
+   "Data Center",
+   "#7EE0A8"
+  ],
+  "app": [
+   "App & Bot",
+   "#F9C97A"
+  ]
+ },
+ "AREA_ORDER": [
+  "sec",
+  "net",
+  "ana",
+  "dc",
+  "app"
+ ],
+ "REPOS": [
+  [
+   "sec",
+   "leakwatch",
+   "Python",
+   "Monitor self-hosted delle fughe di dati personali, instradato via Tor, con vault cifrato e avvisi Telegram.",
+   "Self-hosted, Tor-routed personal data leak monitor with an encrypted vault and Telegram alerts.",
+   "Selbst gehosteter, über Tor geleiteter Monitor für Datenlecks mit verschlüsseltem Tresor und Telegram-Alarmen."
+  ],
+  [
+   "sec",
+   "sec-mini-siem",
+   "Python",
+   "Piccolo SIEM: analizza log di autenticazione e web, rileva attacchi con regole in stile Sigma, dashboard FastAPI.",
+   "Small SIEM: parses auth and web logs, detects attacks with Sigma-style rules, FastAPI dashboard.",
+   "Kleines SIEM: wertet Auth- und Web-Logs aus, erkennt Angriffe mit Sigma-ähnlichen Regeln, FastAPI-Dashboard."
+  ],
+  [
+   "sec",
+   "sec-cve-feed-watcher",
+   "Python",
+   "Controlla NVD e CISA KEV per le vulnerabilità del software che usi, e avvisa una volta sola.",
+   "Watches NVD and CISA KEV for vulnerabilities in the software you run, and alerts you once.",
+   "Überwacht NVD und CISA KEV auf Schwachstellen in deiner Software und meldet jede nur einmal."
+  ],
+  [
+   "sec",
+   "sec-email-header-analyzer",
+   "Python",
+   "Analizza gli header email: percorso di consegna, SPF, DKIM e DMARC ricontrollati da zero, segnali di spoofing.",
+   "Analyses email headers: delivery path, SPF, DKIM and DMARC re-checked from scratch, signs of spoofing.",
+   "Analysiert E-Mail-Header: Zustellweg, SPF, DKIM und DMARC neu geprüft, Hinweise auf Spoofing."
+  ],
+  [
+   "sec",
+   "sec-encrypted-backup",
+   "Python",
+   "Backup cifrati con restic e age, rotazione sicura delle chiavi e verifica con ripristino a campione.",
+   "Encrypted backups with restic and age, crash-safe key rotation and verification by sample restore.",
+   "Verschlüsselte Backups mit restic und age, absturzsichere Schlüsselrotation und Prüfung per Stichproben-Restore."
+  ],
+  [
+   "sec",
+   "sec-firewall-rule-analyzer",
+   "Python",
+   "Analisi di regole firewall: regole oscurate e ridondanti, any-to-any e porte di amministrazione esposte.",
+   "Firewall rule analysis: shadowed and redundant rules, any-to-any and exposed admin ports.",
+   "Analyse von Firewall-Regeln: verdeckte und redundante Regeln, Any-to-Any und offene Admin-Ports."
+  ],
+  [
+   "sec",
+   "sec-linux-hardening-audit",
+   "Python",
+   "Verifica un host Linux su 60 regole di hardening, gli dà un punteggio e applica le correzioni sicure con annullamento.",
+   "Audits a Linux host against 60 hardening rules, scores it and applies safe fixes with undo.",
+   "Prüft einen Linux-Host gegen 60 Härtungsregeln, bewertet ihn und wendet sichere Korrekturen mit Undo an."
+  ],
+  [
+   "sec",
+   "sec-log-anomaly-ml",
+   "Python",
+   "Rilevamento non supervisionato di anomalie in log di autenticazione, web e Windows, con risultati misurati.",
+   "Unsupervised anomaly detection on auth, web and Windows logs, with measured results.",
+   "Unüberwachte Anomalieerkennung in Auth-, Web- und Windows-Logs, mit gemessenen Ergebnissen."
+  ],
+  [
+   "sec",
+   "sec-password-audit",
+   "Python",
+   "Audit offline delle password: robustezza, riutilizzo e controllo delle violazioni con k-anonimato.",
+   "Offline password audit: strength, reuse detection and breach checks with k-anonymity.",
+   "Offline-Passwortprüfung: Stärke, Wiederverwendung und Leak-Abgleich mit k-Anonymität."
+  ],
+  [
+   "sec",
+   "sec-phishing-url-classifier",
+   "Python",
+   "Valuta il rischio di phishing di un URL dal solo testo, con un modello lineare e regole leggibili.",
+   "Scores a URL for phishing from its text alone, with a linear model and readable rules.",
+   "Bewertet das Phishing-Risiko einer URL allein anhand ihres Textes, mit linearem Modell und lesbaren Regeln."
+  ],
+  [
+   "sec",
+   "sec-secrets-scanner",
+   "Python",
+   "Cerca segreti nei repository git: modifiche, working tree e cronologia completa, con SARIF e hook pre-commit.",
+   "Secrets scanner for git: staged changes, working tree and full history, with SARIF and a pre-commit hook.",
+   "Secrets-Scanner für Git: Staging, Arbeitsverzeichnis und komplette Historie, mit SARIF und Pre-Commit-Hook."
+  ],
+  [
+   "sec",
+   "sec-ssh-bruteforce-guard",
+   "Python",
+   "Legge i log di sshd e blocca in nftables chi tenta il brute force, con scadenza automatica.",
+   "Reads sshd logs and bans brute-force offenders in nftables with automatic timeouts.",
+   "Liest sshd-Logs und sperrt Brute-Force-Angreifer in nftables mit automatischem Ablauf."
+  ],
+  [
+   "sec",
+   "sec-static-analysis-pipeline",
+   "Python",
+   "Analisi statica di eseguibili Windows PE: hash, import, sezioni, entropia e stringhe.",
+   "Static analysis of Windows PE files: hashes, imports, sections, entropy and strings.",
+   "Statische Analyse von Windows-PE-Dateien: Hashes, Importe, Sektionen, Entropie und Strings."
+  ],
+  [
+   "sec",
+   "sec-tls-cert-monitor",
+   "Python",
+   "Monitora certificati e configurazioni TLS: scadenze, catena, protocolli e cifrari deboli, con voto da A a F.",
+   "Monitors TLS certificates and configuration: expiry, chain, protocols and weak ciphers, graded A to F.",
+   "Überwacht TLS-Zertifikate und -Konfiguration: Ablauf, Kette, Protokolle und schwache Cipher, Note A bis F."
+  ],
+  [
+   "net",
+   "net-config-backup-diff",
+   "Python",
+   "Salva in Git le configurazioni dei dispositivi di rete, oscura i segreti e mostra le differenze per sezione.",
+   "Backs up network device configs to Git, redacts secrets and shows section-aware diffs.",
+   "Sichert Netzwerkkonfigurationen in Git, schwärzt Geheimnisse und zeigt Unterschiede pro Abschnitt."
+  ],
+  [
+   "net",
+   "net-inventory-monitor",
+   "Python",
+   "Inventario automatico della rete: scopre i dispositivi, segnala i nuovi, misura l’uptime e invia avvisi.",
+   "Automatic network inventory: discovers devices, flags new ones, tracks uptime and sends alerts.",
+   "Automatisches Netzwerkinventar: erkennt Geräte, meldet neue, misst die Uptime und alarmiert."
+  ],
+  [
+   "net",
+   "net-ipam-planner",
+   "Python",
+   "Pianificatore IPv4 con allocazione VLSM, controlli del piano e spazio libero, ogni risultato verificato due volte.",
+   "IPv4 planner with VLSM allocation, plan checks and free space, every result verified twice.",
+   "IPv4-Planer mit VLSM-Zuteilung, Planprüfungen und freiem Adressraum, jedes Ergebnis doppelt geprüft."
+  ],
+  [
+   "net",
+   "net-isp-quality-tracker",
+   "Python",
+   "Misura nel tempo la qualità della connessione: latenza, jitter, perdite, DNS e velocità, con report mensili.",
+   "Tracks connection quality over time: latency, jitter, loss, DNS and speed, with monthly reports.",
+   "Misst die Verbindungsqualität über die Zeit: Latenz, Jitter, Verlust, DNS und Geschwindigkeit, mit Monatsberichten."
+  ],
+  [
+   "net",
+   "net-packet-capture-lab",
+   "Python",
+   "Legge catture pcap e trova port scan, tunnel DNS, beacon, conflitti ARP e password in chiaro.",
+   "Reads pcap captures and finds port scans, DNS tunnels, beacons, ARP conflicts and clear-text passwords.",
+   "Liest pcap-Mitschnitte und findet Portscans, DNS-Tunnel, Beacons, ARP-Konflikte und Klartext-Passwörter."
+  ],
+  [
+   "net",
+   "net-status-page",
+   "Python",
+   "Controlli dei servizi (HTTP, TCP, DNS, TLS, ping), storico e pagina di stato statica.",
+   "Service checks (HTTP, TCP, DNS, TLS, ping), history and a static status page.",
+   "Dienstprüfungen (HTTP, TCP, DNS, TLS, Ping), Verlauf und statische Statusseite."
+  ],
+  [
+   "net",
+   "net-subnet-planner",
+   "Python",
+   "Pianificatore di sottoreti e IPAM leggero per IPv4 e IPv6, con CLI e web app locale.",
+   "Subnet planner and lightweight IPAM for IPv4 and IPv6, with CLI and local web app.",
+   "Subnetzplaner und schlankes IPAM für IPv4 und IPv6, mit CLI und lokaler Web-App."
+  ],
+  [
+   "net",
+   "net-traceroute-visualizer",
+   "Python",
+   "Traceroute ripetuti con storico dei percorsi e report su cambi di rotta, latenza e interruzioni.",
+   "Repeated traceroutes with path history and reports on route changes, latency and outages.",
+   "Wiederholte Traceroutes mit Pfadverlauf und Berichten zu Routenwechseln, Latenz und Ausfällen."
+  ],
+  [
+   "ana",
+   "ana-adsb-flight-analytics",
+   "Python",
+   "Statistiche di volo da tracce ADS-B: voli, aeroporti, rotte, quote e ore di punta.",
+   "Flight statistics from ADS-B traces: flights, airports, routes, altitudes and busiest hours.",
+   "Flugstatistiken aus ADS-B-Spuren: Flüge, Flughäfen, Routen, Höhen und Stoßzeiten."
+  ],
+  [
+   "ana",
+   "ana-data-quality-checks",
+   "Python",
+   "Controlli di qualità dei dati su DuckDB definiti in YAML, testati con errori inseriti apposta.",
+   "Data quality checks on DuckDB defined in YAML, tested against injected faults.",
+   "Datenqualitätsprüfungen auf DuckDB in YAML, getestet mit eingeschleusten Fehlern."
+  ],
+  [
+   "ana",
+   "ana-dbt-duckdb-warehouse",
+   "Python",
+   "Mini data warehouse con dbt e DuckDB: 49 test sui dati e ogni mart verificato in modo indipendente.",
+   "Mini data warehouse with dbt and DuckDB: 49 data tests and every mart independently checked.",
+   "Mini-Data-Warehouse mit dbt und DuckDB: 49 Datentests und unabhängig geprüfte Marts."
+  ],
+  [
+   "ana",
+   "ana-homelab-tco",
+   "Python",
+   "Calcolatore del costo totale homelab contro cloud, con analisi di sensibilità e Monte Carlo.",
+   "Homelab vs cloud TCO calculator with sensitivity analysis and Monte Carlo.",
+   "TCO-Rechner Homelab gegen Cloud, mit Sensitivitätsanalyse und Monte Carlo."
+  ],
+  [
+   "ana",
+   "ana-ml-intrusion-detection",
+   "Python",
+   "Confronto di sei rilevatori di intrusioni ML su UNSW-NB15 e CIC-IDS2017, con risultati misurati.",
+   "Benchmark of six ML intrusion detectors on UNSW-NB15 and CIC-IDS2017, with measured results.",
+   "Vergleich von sechs ML-Intrusion-Detektoren auf UNSW-NB15 und CIC-IDS2017, mit gemessenen Ergebnissen."
+  ],
+  [
+   "ana",
+   "ana-network-traffic-pipeline",
+   "Python",
+   "Traffico di rete da pcap e NetFlow/IPFIX su ClickHouse, rilevamento di picchi e port scan, dashboard Grafana.",
+   "Network traffic from pcap and NetFlow/IPFIX into ClickHouse, spike and port-scan detection, Grafana dashboard.",
+   "Netzwerkverkehr aus pcap und NetFlow/IPFIX in ClickHouse, Erkennung von Spitzen und Portscans, Grafana-Dashboard."
+  ],
+  [
+   "ana",
+   "ana-open-data-piemonte",
+   "Python",
+   "Analisi degli open data ISTAT del Piemonte su tutti i 1.180 comuni, a confronto con l’Italia.",
+   "Analysis of ISTAT open data for Piedmont across all 1,180 municipalities, compared with Italy.",
+   "Analyse der ISTAT-Open-Data für das Piemont über alle 1.180 Gemeinden, im Vergleich zu Italien."
+  ],
+  [
+   "ana",
+   "ana-sql-showcase",
+   "Python",
+   "Analisi su PostgreSQL: 13 query commentate e 10 esperimenti sugli indici misurati con EXPLAIN ANALYZE.",
+   "PostgreSQL analytics: 13 commented queries and 10 index experiments measured with EXPLAIN ANALYZE.",
+   "PostgreSQL-Analysen: 13 kommentierte Abfragen und 10 Index-Experimente, gemessen mit EXPLAIN ANALYZE."
+  ],
+  [
+   "ana",
+   "ana-timeseries-anomalies",
+   "Python",
+   "Quattro rilevatori di anomalie su serie temporali, confrontati su anomalie inserite in punti noti.",
+   "Four time-series anomaly detectors compared on anomalies injected at known positions.",
+   "Vier Anomaliedetektoren für Zeitreihen, verglichen an bekannten eingefügten Anomalien."
+  ],
+  [
+   "ana",
+   "ana-vehicle-telemetry",
+   "Python",
+   "Analisi di log di guida in stile OBD-II: viaggi, consumi, guida brusca e guasti.",
+   "Analyser for OBD-II-style drive logs: trips, fuel use, harsh driving and faults.",
+   "Auswertung von OBD-II-Fahrtenlogs: Fahrten, Verbrauch, harte Fahrmanöver und Fehler."
+  ],
+  [
+   "dc",
+   "dc-capacity-planner",
+   "Python",
+   "Pianificazione della capacità di un data center: spazio, energia e raffreddamento, con previsione di esaurimento.",
+   "Data center capacity planning: space, power and cooling, with run-out forecasts.",
+   "Kapazitätsplanung fürs Rechenzentrum: Platz, Strom und Kühlung, mit Prognose der Erschöpfung."
+  ],
+  [
+   "dc",
+   "dc-dcim-lite",
+   "Python",
+   "Piccolo DCIM in SQLite: rack, dispositivi, cavi e alimentazioni, con 12 controlli di coerenza.",
+   "Small DCIM in SQLite: racks, devices, cables and power feeds, with 12 consistency checks.",
+   "Kleines DCIM in SQLite: Racks, Geräte, Kabel und Stromzuführungen, mit 12 Konsistenzprüfungen."
+  ],
+  [
+   "dc",
+   "dc-monitoring-stack",
+   "Python",
+   "Stack di monitoraggio con Prometheus, Alertmanager e Grafana per host, container, dischi e rete.",
+   "Monitoring stack with Prometheus, Alertmanager and Grafana for hosts, containers, disks and network.",
+   "Monitoring-Stack mit Prometheus, Alertmanager und Grafana für Hosts, Container, Festplatten und Netzwerk."
+  ],
+  [
+   "dc",
+   "dc-rack-stats-display",
+   "Python",
+   "Statistiche del rack in tempo reale su qualsiasi schermo: pagina kiosk e frame per display OLED su ESP32.",
+   "Live rack stats on any screen: kiosk page and frames for ESP32 OLED displays.",
+   "Live-Rack-Statistiken auf jedem Bildschirm: Kiosk-Seite und Frames für ESP32-OLED-Displays."
+  ],
+  [
+   "app",
+   "ticketbot",
+   "Python",
+   "Bot Discord per ticket di supporto con trascrizioni HTML, notifiche Telegram, statistiche e tre lingue.",
+   "Discord support-ticket bot with HTML transcripts, Telegram notifications, stats and three languages.",
+   "Discord-Ticket-Bot mit HTML-Transkripten, Telegram-Benachrichtigungen, Statistiken und drei Sprachen."
+  ],
+  [
+   "app",
+   "wolfradio",
+   "TypeScript",
+   "Bot musicale Discord self-hosted: ricerca con scelta del risultato, libreria personale e radio dal mondo.",
+   "Self-hosted Discord music bot: pick-the-right-result search, personal library and world radio.",
+   "Selbst gehosteter Discord-Musikbot: Suche mit Trefferauswahl, eigene Bibliothek und Weltradio."
+  ],
+  [
+   "app",
+   "fenrir",
+   "Go",
+   "Bot Discord in Go: livelli con rank card, sintesi vocale e identità per server; moderazione in arrivo.",
+   "Discord bot in Go: levels with rank cards, text-to-speech and per-server identity; moderation coming soon.",
+   "Discord-Bot in Go: Level mit Rank-Cards, Sprachausgabe und Identität pro Server; Moderation folgt."
+  ],
+  [
+   "app",
+   "AXCrypt",
+   "Rust",
+   "Archiviatore compresso e cifrato con formato proprio .axc, firma Ed25519 e recovery record.",
+   "Compressed, encrypted archiver with its own .axc format, Ed25519 signing and recovery records.",
+   "Komprimierender, verschlüsselnder Archivierer mit eigenem .axc-Format, Ed25519-Signatur und Wiederherstellungsdaten."
+  ],
+  [
+   "app",
+   "cruscotto",
+   "Kotlin",
+   "App Android offline per bilancio mensile e garage dell’auto, con database cifrato e sblocco con PIN, biometria e OTP.",
+   "Offline Android app for a monthly budget and a car garage, with an encrypted database and PIN, biometric and OTP unlock.",
+   "Offline-Android-App für Monatsbudget und Auto-Garage, mit verschlüsselter Datenbank und Entsperrung per PIN, Biometrie und OTP."
+  ],
+  [
+   "app",
+   "bookmark-guard",
+   "JavaScript",
+   "Estensione per browser che blocca la scheda Segnalibri di X e apre i Mi piace.",
+   "Browser extension that blocks the Bookmarks tab on X and opens Likes instead.",
+   "Browser-Erweiterung, die den Lesezeichen-Tab auf X sperrt und stattdessen die Likes öffnet."
+  ]
+ ],
+ "MONTHS": {
+  "it": [
+   "gen",
+   "feb",
+   "mar",
+   "apr",
+   "mag",
+   "giu",
+   "lug",
+   "ago",
+   "set",
+   "ott",
+   "nov",
+   "dic"
+  ],
+  "en": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "de": [
+   "Jan.",
+   "Feb.",
+   "März",
+   "Apr.",
+   "Mai",
+   "Juni",
+   "Juli",
+   "Aug.",
+   "Sept.",
+   "Okt.",
+   "Nov.",
+   "Dez."
+  ]
+ },
+ "RELEASES": [
+  [
+   "Computer-Science-and-Cybersecurity",
+   "v1.0.0",
+   [
+    2026,
+    12
+   ],
+   false,
+   "Prima edizione del manuale: PDF in italiano e in inglese, 43 capitoli.",
+   "First edition of the handbook: PDF in English and Italian, 43 chapters.",
+   "Erste Ausgabe des Handbuchs: PDF auf Englisch und Italienisch, 43 Kapitel."
+  ],
+  [
+   "AXCrypt",
+   "v1.1.1",
+   [
+    2026,
+    12
+   ],
+   false,
+   "Una sola versione per tutto il workspace, documentazione e changelog riorganizzati.",
+   "One version for the whole workspace, reorganised docs and changelog.",
+   "Eine Version für den ganzen Workspace, überarbeitete Doku und Changelog."
+  ],
+  [
+   "wolfradio",
+   "v2.0.0",
+   [
+    2026,
+    12
+   ],
+   false,
+   "La V2 diventa una Discord Activity con testi sincronizzati.",
+   "V2 becomes a Discord Activity with synced lyrics.",
+   "V2 wird zur Discord Activity mit synchronisierten Songtexten."
+  ],
+  [
+   "ticketbot",
+   "v3.0.0-beta.4",
+   null,
+   true,
+   "Quarta beta della V3, sviluppata sul ramo v3-dev.",
+   "Fourth V3 beta, developed on the v3-dev branch.",
+   "Vierte Beta von V3, entwickelt auf dem Branch v3-dev."
+  ],
+  [
+   "bookmark-guard",
+   "v1.0.0",
+   [
+    2026,
+    11
+   ],
+   false,
+   "Prima release: blocca i Segnalibri di X e apre i Mi piace.",
+   "First release: blocks Bookmarks on X and opens Likes instead.",
+   "Erstes Release: sperrt die Lesezeichen auf X und öffnet die Likes."
+  ]
+ ],
+ "TERM": {
+  "it": {
+   "hello": "Benvenuto nel terminale di texalphawolf.dev. Scrivi help per i comandi.",
+   "help": [
+    [
+     "help",
+     "questo elenco"
+    ],
+    [
+     "whoami",
+     "chi sono"
+    ],
+    [
+     "ls",
+     "sezioni del sito"
+    ],
+    [
+     "ls progetti",
+     "i progetti pubblici"
+    ],
+    [
+     "cd <sezione>",
+     "vai a una sezione"
+    ],
+    [
+     "open <repo>",
+     "apre un repository su GitHub"
+    ],
+    [
+     "cv",
+     "scarica il CV"
+    ],
+    [
+     "manuale",
+     "scarica il manuale"
+    ],
+    [
+     "email",
+     "scrivimi"
+    ],
+    [
+     "lang it|en|de",
+     "cambia lingua"
+    ],
+    [
+     "clear",
+     "pulisce lo schermo"
+    ],
+    [
+     "exit",
+     "chiude"
+    ]
+   ],
+   "who": "Luca Tessitore · sviluppatore · cyber security, reti, data & infra · Arona, Italia",
+   "nf": "comando non trovato: {c}. Prova help.",
+   "nodir": "cd: {c}: nessuna sezione con questo nome",
+   "norepo": "open: {c}: repository non trovato",
+   "opening": "apro {c}…",
+   "sudo": "Bel tentativo. L’episodio verrà segnalato.",
+   "langok": "lingua: {c}",
+   "sections": "Sezioni:",
+   "count": "{n} repository pubblici. open <nome> per aprirne uno."
+  },
+  "en": {
+   "hello": "Welcome to the texalphawolf.dev terminal. Type help for the commands.",
+   "help": [
+    [
+     "help",
+     "this list"
+    ],
+    [
+     "whoami",
+     "who I am"
+    ],
+    [
+     "ls",
+     "site sections"
+    ],
+    [
+     "ls projects",
+     "the public projects"
+    ],
+    [
+     "cd <section>",
+     "go to a section"
+    ],
+    [
+     "open <repo>",
+     "opens a repository on GitHub"
+    ],
+    [
+     "cv",
+     "download my CV"
+    ],
+    [
+     "handbook",
+     "download the handbook"
+    ],
+    [
+     "email",
+     "write to me"
+    ],
+    [
+     "lang it|en|de",
+     "switch language"
+    ],
+    [
+     "clear",
+     "clear the screen"
+    ],
+    [
+     "exit",
+     "close"
+    ]
+   ],
+   "who": "Luca Tessitore · developer · cyber security, networking, data & infra · Arona, Italy",
+   "nf": "command not found: {c}. Try help.",
+   "nodir": "cd: {c}: no such section",
+   "norepo": "open: {c}: repository not found",
+   "opening": "opening {c}…",
+   "sudo": "Nice try. This incident will be reported.",
+   "langok": "language: {c}",
+   "sections": "Sections:",
+   "count": "{n} public repositories. open <name> to open one."
+  },
+  "de": {
+   "hello": "Willkommen im Terminal von texalphawolf.dev. Tippe help für die Befehle.",
+   "help": [
+    [
+     "help",
+     "diese Liste"
+    ],
+    [
+     "whoami",
+     "wer ich bin"
+    ],
+    [
+     "ls",
+     "Bereiche der Seite"
+    ],
+    [
+     "ls projekte",
+     "die öffentlichen Projekte"
+    ],
+    [
+     "cd <bereich>",
+     "zu einem Bereich springen"
+    ],
+    [
+     "open <repo>",
+     "öffnet ein Repository auf GitHub"
+    ],
+    [
+     "cv",
+     "Lebenslauf herunterladen"
+    ],
+    [
+     "handbuch",
+     "Handbuch herunterladen"
+    ],
+    [
+     "email",
+     "schreib mir"
+    ],
+    [
+     "lang it|en|de",
+     "Sprache wechseln"
+    ],
+    [
+     "clear",
+     "Bildschirm leeren"
+    ],
+    [
+     "exit",
+     "schließen"
+    ]
+   ],
+   "who": "Luca Tessitore · Entwickler · Cyber Security, Netzwerke, Data & Infra · Arona, Italien",
+   "nf": "Befehl nicht gefunden: {c}. Versuch es mit help.",
+   "nodir": "cd: {c}: kein solcher Bereich",
+   "norepo": "open: {c}: Repository nicht gefunden",
+   "opening": "öffne {c} …",
+   "sudo": "Netter Versuch. Dieser Vorfall wird gemeldet.",
+   "langok": "Sprache: {c}",
+   "sections": "Bereiche:",
+   "count": "{n} öffentliche Repositories. open <name> öffnet eines."
+  }
+ },
+ "DIRS": {
+  "progetti": "progetti",
+  "projects": "progetti",
+  "projekte": "progetti",
+  "release": "release",
+  "releases": "release",
+  "esperienza": "esperienza",
+  "experience": "esperienza",
+  "erfahrung": "esperienza",
+  "formazione": "formazione",
+  "education": "formazione",
+  "ausbildung": "formazione",
+  "cv": "cv",
+  "lebenslauf": "cv",
+  "contatti": "contatti",
+  "contact": "contatti",
+  "kontakt": "contatti",
+  "top": "top",
+  "home": "top",
+  "~": "top"
+ },
+ "DIR_LIST": {
+  "it": [
+   "progetti/",
+   "release/",
+   "esperienza/",
+   "formazione/",
+   "cv/",
+   "contatti/"
+  ],
+  "en": [
+   "projects/",
+   "releases/",
+   "experience/",
+   "education/",
+   "cv/",
+   "contact/"
+  ],
+  "de": [
+   "projekte/",
+   "release/",
+   "erfahrung/",
+   "ausbildung/",
+   "lebenslauf/",
+   "kontakt/"
+  ]
+ }
+}

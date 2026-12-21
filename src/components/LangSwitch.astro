@@ -1,0 +1,11 @@
+---
+// links: { it: '/…', en: '/…', de: '/…' } — la stessa pagina nelle tre lingue
+import { LANGS } from '../lib/i18n.js';
+const { lang, links } = Astro.props;
+const NAMES = { it: 'Italiano', en: 'English', de: 'Deutsch' };
+---
+<nav class="langs" aria-label="Lingua / Language / Sprache">
+{LANGS.map((l) => (
+  <a href={links[l]} hreflang={l} lang={l} data-setlang={l} aria-current={l === lang ? 'true' : undefined} class="mono" title={NAMES[l]}>{l.toUpperCase()}</a>
+))}
+</nav>

@@ -1,0 +1,4 @@
+Contact: https://texalphawolf.dev/#contatti
+Expires: 2027-12-20T23:00:00.000Z
+Preferred-Languages: it, en, de
+Canonical: https://texalphawolf.dev/.well-known/security.txt

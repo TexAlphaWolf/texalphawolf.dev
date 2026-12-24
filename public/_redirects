@@ -1,11 +1,12 @@
 # indirizzi brevi o sbagliati verso le pagine giuste
+# (prima le regole esatte, poi quelle con * : Cloudflare le valuta più velocemente)
 /it                /               301
-/it/*              /:splat         301
 /manual            /en/handbook/   301
 /handbook          /en/handbook/   301
 /handbuch          /de/handbuch/   301
-/projects/*        /en/projects/:splat  301
-/projekte/*        /de/projekte/:splat  301
 /cv                /#cv            302
 /github            https://github.com/TexAlphaWolf  302
 /linkedin          https://www.linkedin.com/in/lucatessitoredev/  302
+/it/*              /:splat         301
+/projects/*        /en/projects/:splat  301
+/projekte/*        /de/projekte/:splat  301

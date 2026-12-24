@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { HTML_LANG, OG_LOCALE, LANGS } from '../lib/i18n.js';
+import { HTML_LANG, OG_LOCALE, LANGS, safeJson } from '../lib/i18n.js';
 
 const {
   lang = 'it',
@@ -8,7 +8,8 @@ const {
   description,
   alternates = null, // { it: '/…', en: '/…', de: '/…' }
   noindex = false,
-  ogType = 'website'
+  ogType = 'website',
+  jsonld = null // dati strutturati schema.org
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://texalphawolf.dev');
@@ -43,6 +44,7 @@ const SKIP = { it: 'Vai al contenuto', en: 'Skip to content', de: 'Zum Inhalt sp
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content={OG_LOCALE[lang]}>
 <meta name="twitter:card" content="summary_large_image">
+{jsonld && <script type="application/ld+json" set:html={safeJson(jsonld)}></script>}
 <slot name="head" />
 </head>
 <body>

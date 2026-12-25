@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.0-beta.6] - 2026-12-25
+
+### Added
+- "Uses" page in Italian, English and German (`/uses/`, `/en/uses/`, `/de/uses/`): hardware, system, editors, languages, tools and hosting. The data lives in `src/lib/uses.js`.
+- Link to the page in the home footer.
+
+### Fixed
+- The RSS feeds now point their channel link to the notes page instead of the home page.
+
 ## [1.0.0-beta.5] - 2026-12-25
 
 ### Added

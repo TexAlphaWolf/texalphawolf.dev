@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import NotesHeader from './NotesHeader.astro';
+import { ROUTES } from '../lib/i18n.js';
+import { USES, USES_UI } from '../lib/uses.js';
+const { lang } = Astro.props;
+const ui = USES_UI[lang];
+---
+<Base lang={lang} title={ui.metaTitle} description={ui.metaDesc} alternates={ROUTES.uses}>
+<NotesHeader lang={lang} links={ROUTES.uses} route={ROUTES.uses} label={ui.nav} />
+<main id="main" style="max-width: 1000px; margin: 0 auto; padding: 72px 24px 96px">
+<p class="mono in" style="margin: 0; font-size: 14px; color: #A78BFA">{ui.eye}</p>
+<h1 class="h in" style="margin: 8px 0 12px; font-size: clamp(38px, 5vw, 56px); font-weight: 700; letter-spacing: -0.02em">{ui.title}</h1>
+<p class="in" style="margin: 0; max-width: 680px; font-size: 18px; color: #A9B5C6">{ui.lead}</p>
+<p class="mono in" style="margin: 16px 0 0; font-size: 13px; color: #8E9BAE">{ui.updated}</p>
+
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+{USES.map((sec) => (
+  <section class="rv" aria-labelledby={'u-' + sec.id} style="padding: 24px; background: #111724; border: 1px solid #1C2433; border-radius: 14px">
+    <h2 id={'u-' + sec.id} class="h" style="margin: 0 0 16px; font-size: 20px; font-weight: 600; display: flex; gap: 10px; align-items: center">
+      <span aria-hidden="true" style={`width: 8px; height: 8px; border-radius: 2px; background: ${sec.color}`}></span>{sec.title[lang]}
+    </h2>
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+      {sec.items.map((it) => (
+        <li style="display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid #1C2433">
+          <span style="font-size: 16px; color: #F1F4F9; font-weight: 500">{it.name}</span>
+          {it.note && <span style="font-size: 14px; color: #A9B5C6">{it.note[lang]}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+</div>
+</main>
+<footer style="border-top: 1px solid #1C2433">
+<div class="mono" style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8E9BAE">
+<span>© 2026 Luca Tessitore</span>
+<a href={ROUTES.home[lang]} style="color: #8E9BAE">texalphawolf.dev</a>
+</div>
+</footer>
+<script>
+import '../scripts/common.js';
+</script>
+</Base>

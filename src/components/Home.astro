@@ -7,6 +7,7 @@ import home from '../data/home.json';
 import { ROUTES, CV_FILES, bookFile, gmailUrl } from '../lib/i18n.js';
 import { getReleases } from '../lib/releases.js';
 import { notesFor, NOTES_UI } from '../lib/notes.js';
+import { USES_UI } from '../lib/uses.js';
 import shotTicket from '../assets/shots/TicketBot-transcript.png';
 import shotRadio from '../assets/shots/WolfRadio-activity.png';
 import shotAx from '../assets/shots/AXCrypt-gui.png';
@@ -336,6 +337,7 @@ TexAlphaWolf
 <div class="mono" style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8E9BAE">
 <span>© 2026 Luca Tessitore</span>
 <button type="button" data-term-open class="mono" style="padding: 0; border: 0; background: none; color: #8E9BAE; font: inherit; cursor: pointer">{t.termFoot}</button>
+<a href={ROUTES.uses[lang]} style="color: #8E9BAE">{USES_UI[lang].foot}</a>
 <span>{t.foot}</span>
 </div>
 </footer>

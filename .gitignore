@@ -12,3 +12,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# report di Lighthouse in locale
+.lighthouseci/

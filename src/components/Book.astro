@@ -190,7 +190,7 @@ const home = ROUTES.home[lang];
 <textarea class="fld" name="desc" rows="6" required placeholder={t.rDescPh} style="resize: vertical; line-height: 1.5"></textarea>
 </label>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<p style="margin: 0; font-size: 13px; color: #8E9BAE; max-width: 420px">{t.rHelp} <a href={'mailto:' + book.EMAIL_TO}>{book.EMAIL_TO}</a></p>
+<p style="margin: 0; font-size: 13px; color: #8E9BAE; max-width: 420px">{t.rHelp} <a href={'mailto:' + book.EMAIL_TO} style="text-decoration: underline; text-underline-offset: 2px">{book.EMAIL_TO}</a></p>
 <button type="submit" data-send class="btn" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; font: 600 16px 'Inter Variable', Inter, sans-serif; cursor: pointer; background: #6FD3F7; color: #04121C">{t.rSend} →</button>
 </div>
 </form>

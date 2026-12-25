@@ -19,6 +19,7 @@ npm ci
 npm run dev       # http://localhost:4321
 npm run build     # output in dist/
 npm run preview
+npm run check:links   # internal links and anchors in dist/
 ```
 
 Requires Node.js 22.23.4 or newer.
@@ -33,6 +34,10 @@ Requires Node.js 22.23.4 or newer.
 | `src/scripts/` | Client-side behaviour (no inline scripts) |
 | `public/` | Static files: CVs, icons, `_headers`, `_redirects`, `robots.txt`, `security.txt` |
 | `functions/_middleware.js` | Maintenance mode (Cloudflare Pages Functions) |
+
+## Continuous integration
+
+Every push, pull request and Monday morning, GitHub Actions installs the dependencies, runs `npm audit`, builds the site, checks every internal link and anchor and runs Lighthouse on four pages. Dependabot opens weekly updates for npm packages and monthly ones for GitHub Actions.
 
 ## Deploy (Cloudflare Pages)
 

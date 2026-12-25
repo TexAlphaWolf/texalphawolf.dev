@@ -1,6 +1,6 @@
 {
   "name": "texalphawolf-dev",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "Personal developer site of Luca Tessitore - texalphawolf.dev",
   "private": true,
   "type": "module",
@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

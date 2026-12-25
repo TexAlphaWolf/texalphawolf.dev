@@ -60,7 +60,7 @@ const featured = [
 <a href="#formazione" class="nav-a hide-sm">{t.nav2}</a>
 <a href="#contatti" class="nav-a hide-sm">{t.nav3}</a>
 <a href={ROUTES.book[lang]} class="nav-a" style="color: #A78BFA">{t.nav4}</a>
-<button type="button" data-term-open aria-label={t.termOpen} title={t.termOpen} class="mono btn" style="min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A3548; background: #0D111A; color: #7EE0A8; font-size: 13px; cursor: pointer">&gt;_</button>
+<button type="button" data-term-open title={t.termOpen} class="mono btn" style="min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A3548; background: #0D111A; color: #7EE0A8; font-size: 13px; cursor: pointer"><span aria-hidden="true">&gt;_</span><span class="sr-only">{t.termOpen}</span></button>
 <LangSwitch lang={lang} links={ROUTES.home} />
 </div>
 </nav>

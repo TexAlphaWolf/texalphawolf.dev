@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0-beta.3] - 2026-12-25
+
+### Added
+- GitHub Actions CI: install, security audit, build, internal link check and security-headers check on every push, pull request and weekly.
+- Lighthouse CI on the home, handbook and a case study (accessibility, best practices and SEO must stay at 90 or above).
+- Dependabot for npm packages (weekly, Astro and fonts grouped) and GitHub Actions (monthly).
+- `npm run check:links`: checks every internal link and anchor in the built site.
+
+### Fixed
+- Accessibility: the terminal button's accessible name now matches its label, and the e-mail link on the handbook page is underlined.
+
 ## [1.0.0-beta.2] - 2026-12-24
 
 ### Added

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0] - 2026-12-25
+
+First stable release of texalphawolf.dev. It collects the work of betas 1 to 13; the details are in their sections below.
+
+### Highlights
+- Portfolio in Italian, English and German, with a CV for each language, the free Computer Science and Cybersecurity handbook, and an easter-egg terminal.
+- Nine project case studies: AXCrypt, Mini-SIEM, TicketBot, WolfRadio, IPAM Planner, flowpipe, Bookmark Guard, Fenrir and Cruscotto.
+- Notes section with RSS feeds, a "Uses" page and a privacy page.
+- Site search with Pagefind (Ctrl+K), a social preview image for every page, a print stylesheet and structured data.
+- Security: strict CSP without inline scripts, HSTS, DNSSEC, CAA, DMARC, `security.txt`, and a maintenance mode with bypass on Cloudflare Pages.
+- Quality checks: CI with dependency audit, internal link and anchor check, Lighthouse, a `security.txt` expiry check and a weekly external link check, plus Dependabot.
+
 ## [1.0.0-beta.13] - 2026-12-25
 
 ### Added

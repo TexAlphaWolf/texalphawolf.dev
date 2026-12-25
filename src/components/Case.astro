@@ -11,10 +11,11 @@ import imgTicket from '../assets/shots/TicketBot-transcript.png';
 import imgRadio from '../assets/shots/WolfRadio-activity.png';
 import imgIpam from '../assets/shots/IPAM-report.png';
 import imgFlow from '../assets/shots/flowpipe-grafana.png';
+import imgGuard from '../assets/shots/BookmarkGuard-popup.png';
 
-const IMAGES = { axcrypt: imgAx, 'sec-mini-siem': imgSiem, ticketbot: imgTicket, wolfradio: imgRadio, 'net-ipam-planner': imgIpam, 'ana-network-traffic-pipeline': imgFlow };
+const IMAGES = { axcrypt: imgAx, 'sec-mini-siem': imgSiem, ticketbot: imgTicket, wolfradio: imgRadio, 'net-ipam-planner': imgIpam, 'ana-network-traffic-pipeline': imgFlow, 'bookmark-guard': imgGuard };
 // immagini con proporzioni diverse da 16:10: intere, centrate su uno sfondo del loro colore
-const FIT = { 'net-ipam-planner': { fit: 'contain', bg: '#FFFFFF', pos: 'center' }, 'ana-network-traffic-pipeline': { fit: 'contain', bg: '#181B1F', pos: 'center' } };
+const FIT = { 'net-ipam-planner': { fit: 'contain', bg: '#FFFFFF', pos: 'center' }, 'ana-network-traffic-pipeline': { fit: 'contain', bg: '#181B1F', pos: 'center' }, 'bookmark-guard': { fit: 'contain', bg: '#15202B', pos: 'center' } };
 const { lang, slug } = Astro.props;
 const fit = FIT[slug] || { fit: 'cover', bg: '#0D111A', pos: 'top' };
 const t = cases.T[lang];

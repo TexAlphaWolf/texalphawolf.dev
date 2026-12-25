@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0-beta.12] - 2026-12-25
+
+### Added
+- Bookmark Guard case study in Italian, English and German, based on the project README. The screenshot is the extension popup, rendered from its source. Its social preview image and search entries are created automatically.
+
 ## [1.0.0-beta.11] - 2026-12-25
 
 ### Added

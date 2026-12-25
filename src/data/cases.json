@@ -6,7 +6,8 @@
   "ticketbot",
   "wolfradio",
   "net-ipam-planner",
-  "ana-network-traffic-pipeline"
+  "ana-network-traffic-pipeline",
+  "bookmark-guard"
  ],
  "BASE": {
   "axcrypt": {
@@ -90,6 +91,19 @@
     "NetFlow / IPFIX",
     "pcap",
     "Docker Compose"
+   ]
+  },
+  "bookmark-guard": {
+   "name": "Bookmark Guard",
+   "repo": "bookmark-guard",
+   "color": "#F78C6C",
+   "stack": [
+    "JavaScript",
+    "Manifest V3",
+    "declarativeNetRequest",
+    "Node test runner",
+    "jsdom",
+    "web-ext"
    ]
   }
  },
@@ -1452,6 +1466,227 @@
      "Aus einem pcap gebildete Flows sind unidirektional und nutzen Leerlauf- und Aktiv-Timeouts (15 s / 60 s); sehr lange Verbindungen erscheinen daher als mehrere Flows.",
      "Options-Templates von NetFlow v9/IPFIX und herstellerspezifische Felder werden übersprungen.",
      "Die Spitzenerkennung arbeitet auf dem Gesamtverkehr pro Minute, braucht etwa 8 Minuten Verlauf und ist auf Netze mit eher regelmäßigem Verkehr abgestimmt."
+    ]
+   }
+  },
+  "bookmark-guard": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Finestra di Bookmark Guard con il blocco attivo e la modalità «sbiadito, non cliccabile»",
+    "tagline": "Un’estensione per browser che impedisce di aprire per sbaglio i Segnalibri di X: la scheda diventa inutilizzabile e ogni tentativo porta ai Mi piace.",
+    "problem": "Scorrendo X con degli amici che guardano lo schermo, basta un clic sbagliato su History per aprire i Segnalibri. Volevo renderlo impossibile per sbaglio senza togliere il resto: il link History e la scheda Mi piace dovevano continuare a funzionare, e i Segnalibri non dovevano comparire nemmeno per un istante. Doveva funzionare su tutti i browser che uso, con un solo codice.",
+    "flow": [
+     [
+      "Tentativo",
+      "clic, g → b, URL, cronologia"
+     ],
+     [
+      "CSS",
+      "scheda sbiadita o nascosta"
+     ],
+     [
+      "Clic",
+      "bloccati anche quelli centrali"
+     ],
+     [
+      "Scorciatoia",
+      "g → b disattivata"
+     ],
+     [
+      "Redirect",
+      "rete e navigazione interna"
+     ],
+     [
+      "Mi piace",
+      "/i/history/likes"
+     ]
+    ],
+    "choices": [
+     [
+      "Quattro livelli indipendenti",
+      "CSS, blocco dei clic, scorciatoia disattivata e redirect lavorano ognuno per conto suo: se uno smette di funzionare, il successivo intercetta comunque il tentativo. Se X cambia il markup e il CSS non trova più la scheda, il redirect si basa sull’indirizzo e continua a funzionare."
+     ],
+     [
+      "La scheda riconosciuta dal ruolo",
+      "Su X sia il link History della barra laterale sia la scheda Segnalibri puntano a /i/history. L’estensione blocca solo l’elemento con role=\"tab\", così History resta cliccabile e apre direttamente i Mi piace."
+     ],
+     [
+      "Redirect su due piani",
+      "Una regola declarativeNetRequest gestisce i caricamenti veri della pagina, dall’indirizzo digitato alla cronologia del browser. X però è una single-page app: per la navigazione interna lo script clicca la scheda Mi piace e nasconde il contenuto durante il passaggio, così i Segnalibri non lampeggiano mai. Se la scheda non compare entro 1,5 secondi, ricarica la pagina giusta."
+     ],
+     [
+      "Un codice, sei browser, test veri",
+      "Manifest V3 per Chrome, Edge, Brave, Opera, Vivaldi e Firefox 140+. I test caricano lo script in una pagina simulata con jsdom che riproduce la struttura reale di History, e verificano la regola di rete su indirizzi permessi e bloccati. Ogni tag vX.Y.Z pubblica la release solo se versioni, lint e test sono in regola."
+     ]
+    ],
+    "stats": [
+     [
+      "4",
+      "livelli di blocco indipendenti"
+     ],
+     [
+      "6",
+      "browser da un solo codice"
+     ],
+     [
+      "14",
+      "test automatici"
+     ],
+     [
+      "2",
+      "permessi, solo su x.com e twitter.com"
+     ]
+    ],
+    "limits": [
+     "Protegge dai clic sbagliati, non è una funzione di sicurezza: chi usa il computer può disattivarla o aprire i Segnalibri da un altro dispositivo.",
+     "Si installa caricandola a mano; su Firefox, senza firma su addons.mozilla.org, resta attiva solo fino alla chiusura del browser.",
+     "Se X rinomina o sposta le schede di History, i selettori vanno aggiornati in config.js."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "Bookmark Guard popup with blocking on and the “faded, not clickable” mode selected",
+    "tagline": "A browser extension that stops you from opening X’s Bookmarks by accident: the tab becomes unusable and every attempt lands on Likes.",
+    "problem": "When scrolling X with friends watching the screen, one wrong click on History opens Bookmarks. I wanted to make that impossible by accident without breaking anything else: the History link and the Likes tab had to keep working, and Bookmarks must not appear even for a moment. It also had to work in every browser I use, from a single codebase.",
+    "flow": [
+     [
+      "Attempt",
+      "click, g → b, URL, history"
+     ],
+     [
+      "CSS",
+      "tab faded or hidden"
+     ],
+     [
+      "Clicks",
+      "middle-clicks blocked too"
+     ],
+     [
+      "Shortcut",
+      "g → b disabled"
+     ],
+     [
+      "Redirect",
+      "network and in-app"
+     ],
+     [
+      "Likes",
+      "/i/history/likes"
+     ]
+    ],
+    "choices": [
+     [
+      "Four independent layers",
+      "CSS, click blocking, the disabled shortcut and the redirect each work on their own: if one stops working, the next still catches the attempt. If X changes its markup and the CSS no longer finds the tab, the redirect relies on the URL and keeps working."
+     ],
+     [
+      "The tab is matched by role",
+      "On X both the sidebar History link and the Bookmarks tab point to /i/history. The extension only blocks the element with role=\"tab\", so History stays clickable and opens straight on Likes."
+     ],
+     [
+      "Redirects on two levels",
+      "A declarativeNetRequest rule handles real page loads, from a typed URL to the browser history. X is a single-page app, though: for in-app navigation the script clicks the Likes tab and hides the content during the switch, so Bookmarks never flash on screen. If the tab doesn’t appear within 1.5 seconds, it loads the right page instead."
+     ],
+     [
+      "One codebase, six browsers, real tests",
+      "Manifest V3 for Chrome, Edge, Brave, Opera, Vivaldi and Firefox 140+. The tests load the script into a jsdom page that reproduces X’s real History layout, and check the network rule against allowed and blocked URLs. Each vX.Y.Z tag publishes a release only if versions, lint and tests all pass."
+     ]
+    ],
+    "stats": [
+     [
+      "4",
+      "independent blocking layers"
+     ],
+     [
+      "6",
+      "browsers from one codebase"
+     ],
+     [
+      "14",
+      "automated tests"
+     ],
+     [
+      "2",
+      "permissions, only on x.com and twitter.com"
+     ]
+    ],
+    "limits": [
+     "It guards against misclicks, it is not a security feature: anyone using the computer can turn it off or open Bookmarks from another device.",
+     "It is installed by loading it manually; on Firefox, unless signed on addons.mozilla.org, it only lasts until the browser closes.",
+     "If X renames or moves the History tabs, the selectors in config.js need updating."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "Popup von Bookmark Guard mit aktiver Sperre und dem Modus „ausgegraut, nicht klickbar“",
+    "tagline": "Eine Browser-Erweiterung, die verhindert, dass man die Lesezeichen auf X versehentlich öffnet: Der Tab wird unbenutzbar und jeder Versuch landet bei den Likes.",
+    "problem": "Wenn ich mit Freunden vor dem Bildschirm durch X scrolle, reicht ein falscher Klick auf History, und die Lesezeichen sind offen. Ich wollte das versehentlich unmöglich machen, ohne den Rest zu beschädigen: Der History-Link und der Likes-Tab sollten weiter funktionieren, und die Lesezeichen durften nicht einmal kurz aufblitzen. Außerdem sollte es in allen Browsern laufen, die ich nutze, mit einer einzigen Codebasis.",
+    "flow": [
+     [
+      "Versuch",
+      "Klick, g → b, URL, Verlauf"
+     ],
+     [
+      "CSS",
+      "Tab ausgegraut oder versteckt"
+     ],
+     [
+      "Klicks",
+      "auch Mittelklicks gesperrt"
+     ],
+     [
+      "Tastenkürzel",
+      "g → b deaktiviert"
+     ],
+     [
+      "Weiterleitung",
+      "Netzwerk und in der App"
+     ],
+     [
+      "Likes",
+      "/i/history/likes"
+     ]
+    ],
+    "choices": [
+     [
+      "Vier unabhängige Ebenen",
+      "CSS, Klicksperre, deaktiviertes Tastenkürzel und Weiterleitung arbeiten jeweils für sich: Fällt eine aus, fängt die nächste den Versuch ab. Ändert X sein Markup und das CSS findet den Tab nicht mehr, funktioniert die Weiterleitung über die URL trotzdem."
+     ],
+     [
+      "Der Tab wird an seiner Rolle erkannt",
+      "Auf X zeigen der History-Link in der Seitenleiste und der Lesezeichen-Tab beide auf /i/history. Die Erweiterung sperrt nur das Element mit role=\"tab\", daher bleibt History klickbar und öffnet direkt die Likes."
+     ],
+     [
+      "Weiterleitung auf zwei Ebenen",
+      "Eine declarativeNetRequest-Regel übernimmt echte Seitenaufrufe, von der eingetippten URL bis zum Browserverlauf. X ist aber eine Single-Page-App: Bei der Navigation in der App klickt das Skript den Likes-Tab und blendet den Inhalt während des Wechsels aus, damit die Lesezeichen nie aufblitzen. Erscheint der Tab nicht innerhalb von 1,5 Sekunden, lädt es die richtige Seite."
+     ],
+     [
+      "Eine Codebasis, sechs Browser, echte Tests",
+      "Manifest V3 für Chrome, Edge, Brave, Opera, Vivaldi und Firefox 140+. Die Tests laden das Skript in eine jsdom-Seite, die das echte History-Layout von X nachbildet, und prüfen die Netzwerkregel mit erlaubten und gesperrten URLs. Jedes Tag vX.Y.Z veröffentlicht nur dann ein Release, wenn Versionen, Lint und Tests stimmen."
+     ]
+    ],
+    "stats": [
+     [
+      "4",
+      "unabhängige Sperrebenen"
+     ],
+     [
+      "6",
+      "Browser mit einer Codebasis"
+     ],
+     [
+      "14",
+      "automatische Tests"
+     ],
+     [
+      "2",
+      "Berechtigungen, nur für x.com und twitter.com"
+     ]
+    ],
+    "limits": [
+     "Sie schützt vor Fehlklicks und ist keine Sicherheitsfunktion: Wer den Computer benutzt, kann sie abschalten oder die Lesezeichen auf einem anderen Gerät öffnen.",
+     "Sie wird manuell geladen; unter Firefox bleibt sie ohne Signatur auf addons.mozilla.org nur bis zum Schließen des Browsers aktiv.",
+     "Wenn X die History-Tabs umbenennt oder verschiebt, müssen die Selektoren in config.js angepasst werden."
     ]
    }
   }

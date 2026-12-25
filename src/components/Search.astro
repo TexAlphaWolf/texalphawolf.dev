@@ -1,0 +1,26 @@
+---
+// Pulsante di ricerca + finestra: l'indice lo crea Pagefind dopo la build (npm run build).
+const { lang } = Astro.props;
+const UI = {
+  it: { open: 'Cerca nel sito', ph: 'Cerca progetti, note, strumenti…', close: 'Chiudi', none: 'Nessun risultato per', hint: 'Invio per aprire il primo risultato · Esc per chiudere', err: 'La ricerca non è disponibile in questo momento.', count: 'risultati' },
+  en: { open: 'Search the site', ph: 'Search projects, notes, tools…', close: 'Close', none: 'No results for', hint: 'Enter opens the first result · Esc closes', err: 'Search is not available right now.', count: 'results' },
+  de: { open: 'Website durchsuchen', ph: 'Projekte, Notizen, Werkzeuge suchen…', close: 'Schließen', none: 'Keine Ergebnisse für', hint: 'Enter öffnet das erste Ergebnis · Esc schließt', err: 'Die Suche ist gerade nicht verfügbar.', count: 'Ergebnisse' }
+};
+const t = UI[lang];
+---
+<button type="button" data-search-open title={t.open + ' (Ctrl+K)'} class="btn" style="min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A3548; background: #0D111A; color: #C9D3E0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="sr-only">{t.open}</span>
+</button>
+<dialog class="search-dlg" aria-label={t.open} data-none={t.none} data-err={t.err} data-count={t.count}>
+<form method="dialog" class="search-top" role="search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; color: #8E9BAE"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" data-search-input placeholder={t.ph} aria-label={t.open} autocomplete="off" spellcheck="false" enterkeyhint="go">
+<button type="submit" class="mono search-x" aria-label={t.close}>esc</button>
+</form>
+<p class="sr-only" role="status" aria-live="polite" data-search-status></p>
+<ol class="search-res" data-search-results></ol>
+<p class="mono search-hint">{t.hint}</p>
+</dialog>
+<script>
+import '../scripts/search.js';
+</script>

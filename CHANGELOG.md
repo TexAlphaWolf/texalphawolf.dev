@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.0-beta.7] - 2026-12-25
+
+### Added
+- Site search with Pagefind 1.6.0: a search button in every header, also opened with Ctrl+K (Cmd+K on macOS). Results stay in the language of the page you are on, and keyboard navigation works with the arrow keys, Enter and Esc.
+- `scripts/search-index.mjs` builds the index after `astro build`. It indexes only the main content (home, handbook, projects, uses and notes) and skips the 404 and maintenance pages.
+
+### Changed
+- The CSP now allows `'wasm-unsafe-eval'`, which the search engine needs to run its WebAssembly. Inline scripts are still blocked.
+
 ## [1.0.0-beta.6] - 2026-12-25
 
 ### Added

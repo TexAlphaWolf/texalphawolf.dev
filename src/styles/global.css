@@ -140,3 +140,22 @@ a:hover { color: #B4E9FB; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 .prose th { color: var(--text); }
+
+/* ricerca (Pagefind) */
+.search-dlg { width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 96px)); margin: 72px auto auto; padding: 0; border: 1px solid #2A3548; border-radius: 14px; background: #0D111A; color: var(--text, #F1F4F9); box-shadow: 0 30px 80px -20px rgba(0,0,0,.9); overflow: hidden; display: none; flex-direction: column; }
+.search-dlg[open] { display: flex; }
+.search-dlg::backdrop { background: rgba(5, 7, 12, .7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.search-top { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1C2433; }
+.search-top input { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: none; color: #F1F4F9; font: inherit; font-size: 17px; outline: none; }
+.search-top input::-webkit-search-cancel-button { display: none; }
+.search-x { flex: none; padding: 4px 8px; border: 1px solid #2A3548; border-radius: 6px; background: none; color: #8E9BAE; font-size: 11px; cursor: pointer; }
+.search-res { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
+.search-res:empty { display: none; }
+.search-hit { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 10px; color: #A9B5C6; font-size: 14px; text-decoration: none; }
+.search-hit:hover, .search-hit:focus-visible { background: #151C2B; outline-offset: -2px; }
+.search-title { color: #F1F4F9; font-size: 16px; font-weight: 600; }
+.search-url { color: #6FD3F7; font-size: 12px; }
+.search-hit mark { background: rgba(167, 139, 250, .25); color: #F1F4F9; border-radius: 3px; padding: 0 2px; }
+.search-empty { padding: 16px 12px; color: #A9B5C6; }
+.search-hint { margin: 0; padding: 10px 16px; border-top: 1px solid #1C2433; font-size: 11px; color: #8E9BAE; }
+@media (max-width: 600px) { .search-hint { display: none; } .search-dlg { margin-top: 16px; } }

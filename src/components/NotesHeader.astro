@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
+import Search from './Search.astro';
 import { ROUTES } from '../lib/i18n.js';
 import { NOTES_UI } from '../lib/notes.js';
 const { lang, links, route = ROUTES.notes, label = NOTES_UI[lang].nav } = Astro.props;
@@ -12,6 +13,7 @@ const { lang, links, route = ROUTES.notes, label = NOTES_UI[lang].nav } = Astro.
 <div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; font-size: 15px">
 <a href={route[lang]} class="nav-a">{label}</a>
 <a href={ROUTES.home[lang]} class="nav-a">← Home</a>
+<Search lang={lang} />
 <LangSwitch lang={lang} links={links} />
 </div>
 </nav>

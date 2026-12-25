@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
+import Search from './Search.astro';
 import Terminal from './Terminal.astro';
 import home from '../data/home.json';
 import { ROUTES, CV_FILES, bookFile, gmailUrl } from '../lib/i18n.js';
@@ -65,12 +66,13 @@ const featured = [
 {hasNotes && <a href={ROUTES.notes[lang]} class="nav-a">{NOTES_UI[lang].nav}</a>}
 <a href={ROUTES.book[lang]} class="nav-a" style="color: #A78BFA">{t.nav4}</a>
 <button type="button" data-term-open title={t.termOpen} class="mono btn" style="min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A3548; background: #0D111A; color: #7EE0A8; font-size: 13px; cursor: pointer"><span aria-hidden="true">&gt;_</span><span class="sr-only">{t.termOpen}</span></button>
+<Search lang={lang} />
 <LangSwitch lang={lang} links={ROUTES.home} />
 </div>
 </nav>
 </header>
 
-<main id="main">
+<main id="main" data-pagefind-body>
 <!-- HERO -->
 <section id="top" data-hero style="position: relative; overflow: hidden; background-color: #0A0D14; background-image: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgba(111,211,247,.10), transparent 60%), radial-gradient(circle, #1E2738 1px, transparent 1.4px); background-size: 100% 100%, 22px 22px">
 <div style="max-width: 1160px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">

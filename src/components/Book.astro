@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
+import Search from './Search.astro';
 import book from '../data/book.json';
 import { ROUTES, safeJson } from '../lib/i18n.js';
 
@@ -30,12 +31,13 @@ const home = ROUTES.home[lang];
 <a href="#licenza" class="nav-a hide-sm">{t.nLic}</a>
 <a href="#segnalazioni" class="nav-a hide-sm">{t.nRep}</a>
 <a href={home} class="nav-a">← Home</a>
+<Search lang={lang} />
 <LangSwitch lang={lang} links={ROUTES.book} />
 </div>
 </nav>
 </header>
 
-<main id="main">
+<main id="main" data-pagefind-body>
 <!-- HERO -->
 <section style="background-color: #0A0D14; background-image: radial-gradient(640px circle at 75% 35%, rgba(167,139,250,.12), transparent 60%), radial-gradient(circle, #1E2738 1px, transparent 1.4px); background-size: 100% 100%, 22px 22px">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">

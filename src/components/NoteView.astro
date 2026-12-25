@@ -32,7 +32,7 @@ const alternates = others.length === 2 ? links : null;
 <Base lang={lang} title={entry.data.title + ' — Luca Tessitore'} description={entry.data.description} alternates={alternates} ogType="article" jsonld={jsonld}>
 <link slot="head" rel="alternate" type="application/rss+xml" title={ui.metaTitle} href={ROUTES.notes[lang] + 'rss.xml'}>
 <NotesHeader lang={lang} links={links} />
-<main id="main" style="max-width: 760px; margin: 0 auto; padding: 64px 24px 96px">
+<main id="main" data-pagefind-body style="max-width: 760px; margin: 0 auto; padding: 64px 24px 96px">
 <a href={ROUTES.notes[lang]} class="mono" style="font-size: 13px">← {ui.back}</a>
 <article>
 <header style="margin: 28px 0 40px">

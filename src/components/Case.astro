@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
+import Search from './Search.astro';
 import cases from '../data/cases.json';
 import { ROUTES } from '../lib/i18n.js';
 import imgAx from '../assets/shots/AXCrypt-gui.png';
@@ -31,12 +32,13 @@ const SLUG_PREFIX = { it: '/progetti/', en: '/en/projects/', de: '/de/projekte/'
 <Logo href={home} suffix={SLUG_PREFIX[lang] + slug} />
 <div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; font-size: 15px">
 <a href={home + '#progetti'} class="nav-a">← {t.back}</a>
+<Search lang={lang} />
 <LangSwitch lang={lang} links={links} />
 </div>
 </nav>
 </header>
 
-<main id="main">
+<main id="main" data-pagefind-body>
 <!-- SCELTA PROGETTO -->
 <nav aria-label={t.pick} style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">

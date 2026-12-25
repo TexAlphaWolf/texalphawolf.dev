@@ -51,6 +51,10 @@ Every page except the home page gets its own `og:image`, generated at build time
 
 `npm run build` runs `astro build` and then `scripts/search-index.mjs`, which creates the Pagefind index in `dist/pagefind/`. Only elements marked `data-pagefind-body` are indexed. Search does not work with `npm run dev`; use `npm run build && npm run preview`.
 
+## External links
+
+`npm run build && npm run check:external` checks every external link in `dist/`. GitHub runs it every Wednesday; if it fails, GitHub emails you. It can also be started from Actions → External links → Run workflow.
+
 ## Yearly maintenance
 
 - `public/.well-known/security.txt`: move `Expires` forward (at most one year). CI fails 30 days before it expires.

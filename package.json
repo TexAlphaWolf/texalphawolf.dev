@@ -1,6 +1,6 @@
 {
   "name": "texalphawolf-dev",
-  "version": "1.0.0-beta.10",
+  "version": "1.0.0-beta.11",
   "description": "Personal developer site of Luca Tessitore - texalphawolf.dev",
   "private": true,
   "type": "module",
@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs dist",
     "note": "node scripts/new-note.mjs",
-    "check:securitytxt": "node scripts/check-security-txt.mjs"
+    "check:securitytxt": "node scripts/check-security-txt.mjs",
+    "check:external": "node scripts/check-external.mjs dist"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0-beta.11] - 2026-12-25
+
+### Added
+- Weekly external link check (`.github/workflows/external-links.yml`, every Wednesday, can also be run by hand): `npm run check:external` fails on links that are really broken (404, 410, missing domain) and only warns about sites that block automated checks (403, 429, LinkedIn 999).
+
+### Fixed
+- The sitemap no longer lists the notes index of a language that has no published notes yet (those pages are noindex).
+
 ## [1.0.0-beta.10] - 2026-12-25
 
 ### Added

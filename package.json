@@ -1,6 +1,6 @@
 {
   "name": "texalphawolf-dev",
-  "version": "1.0.0-beta.9",
+  "version": "1.0.0-beta.10",
   "description": "Personal developer site of Luca Tessitore - texalphawolf.dev",
   "private": true,
   "type": "module",
@@ -29,6 +29,11 @@
     "domutils": "^4.1.2"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "pagefind": "^1.6.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6"
   }
 }

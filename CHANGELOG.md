@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.0-beta.10] - 2026-12-25
+
+### Added
+- A social preview image (Open Graph, 1200×630) for every page: handbook, projects, uses, privacy, the notes index and each note, in all three languages. They are generated during the build with satori and sharp (`src/pages/og/`, `src/lib/og.js`), using each project's colour and stack. The home page and noindex pages keep `og.png`.
+- The link check also verifies that every page's `og:image` exists.
+
 ## [1.0.0-beta.9] - 2026-12-25
 
 ### Added

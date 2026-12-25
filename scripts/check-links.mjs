@@ -38,6 +38,9 @@ let checked = 0;
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
   const pageUrl = '/' + relative(ROOT, page).split(sep).join('/').replace(/index\.html$/, '');
+  // l'immagine di anteprima per i social deve esistere davvero
+  const og = html.match(/property="og:image" content="https:\/\/texalphawolf\.dev(\/[^"]*)"/);
+  if (og) { checked++; if (!toFile(og[1])) errors.push(`${pageUrl} → og:image ${og[1]} (file inesistente)`); }
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const raw = m[1].replace(/&amp;/g, '&');
     if (/^(?:[a-z]+:|\/\/|#$)/i.test(raw)) continue; // esterni, mailto:, data:, ecc.

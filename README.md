@@ -43,6 +43,10 @@ npm run note -- it "Come ho costruito il mio homelab"
 
 This creates a draft in `src/content/notes/it/`. Write it in Markdown, set `draft: false` when it is ready, check it with `npm run dev`, then commit and push. Translations of the same note share a `translationKey`. Images go in `public/note/`.
 
+## Social preview images
+
+Every page except the home page gets its own `og:image`, generated at build time in `dist/og/`. To add a new kind of page, add it to `ogPages()` in `src/lib/og.js`. Notes are picked up automatically.
+
 ## Search
 
 `npm run build` runs `astro build` and then `scripts/search-index.mjs`, which creates the Pagefind index in `dist/pagefind/`. Only elements marked `data-pagefind-body` are indexed. Search does not work with `npm run dev`; use `npm run build && npm run preview`.

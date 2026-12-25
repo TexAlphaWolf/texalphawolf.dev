@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { HTML_LANG, OG_LOCALE, LANGS, safeJson } from '../lib/i18n.js';
+import { ogPath } from '../lib/og.js';
 
 const {
   lang = 'it',
@@ -14,7 +15,8 @@ const {
 
 const site = Astro.site ?? new URL('https://texalphawolf.dev');
 const canonical = new URL(alternates ? alternates[lang] : Astro.url.pathname, site).href;
-const ogImage = new URL('/og.png', site).href;
+// anteprima per i social: immagine generata per la pagina (src/pages/og), la home e le pagine noindex usano og.png
+const ogImage = new URL(noindex ? '/og.png' : ogPath(new URL(canonical).pathname), site).href;
 const SKIP = { it: 'Vai al contenuto', en: 'Skip to content', de: 'Zum Inhalt springen' };
 ---
 <!doctype html>

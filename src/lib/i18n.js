@@ -5,7 +5,8 @@ export const OG_LOCALE = { it: 'it_IT', en: 'en_US', de: 'de_DE' };
 export const ROUTES = {
   home: { it: '/', en: '/en/', de: '/de/' },
   book: { it: '/manuale/', en: '/en/handbook/', de: '/de/handbuch/' },
-  case: (slug) => ({ it: `/progetti/${slug}/`, en: `/en/projects/${slug}/`, de: `/de/projekte/${slug}/` })
+  case: (slug) => ({ it: `/progetti/${slug}/`, en: `/en/projects/${slug}/`, de: `/de/projekte/${slug}/` }),
+  notes: { it: '/note/', en: '/en/notes/', de: '/de/notizen/' }
 };
 
 export const CV_FILES = {

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0-beta.5] - 2026-12-25
+
+### Added
+- Notes (blog) in Italian, English and German: `/note/`, `/en/notes/`, `/de/notizen/`, written in Markdown in `src/content/notes/<lang>/`.
+- RSS feed for each language, reading time, tags, links between translations and BlogPosting structured data.
+- `npm run note -- <it|en|de> "Title"` creates a draft from `src/content/notes/_template.md`.
+- The "Notes" link appears in the home menu as soon as a language has at least one published note.
+
 ## [1.0.0-beta.4] - 2026-12-25
 
 ### Added

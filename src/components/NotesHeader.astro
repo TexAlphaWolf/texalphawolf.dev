@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { ROUTES } from '../lib/i18n.js';
+import { NOTES_UI } from '../lib/notes.js';
+const { lang, links } = Astro.props;
+const ui = NOTES_UI[lang];
+---
+<div class="progress" aria-hidden="true"><div></div></div>
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(10, 13, 20, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #1C2433">
+<nav aria-label="Menu" style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between">
+<Logo href={ROUTES.home[lang]} suffix={ROUTES.notes[lang].replace(/\/$/, '')} />
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; font-size: 15px">
+<a href={ROUTES.notes[lang]} class="nav-a">{ui.nav}</a>
+<a href={ROUTES.home[lang]} class="nav-a">← Home</a>
+<LangSwitch lang={lang} links={links} />
+</div>
+</nav>
+</header>

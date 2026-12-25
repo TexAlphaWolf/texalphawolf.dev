@@ -6,11 +6,13 @@ import Terminal from './Terminal.astro';
 import home from '../data/home.json';
 import { ROUTES, CV_FILES, bookFile, gmailUrl } from '../lib/i18n.js';
 import { getReleases } from '../lib/releases.js';
+import { notesFor, NOTES_UI } from '../lib/notes.js';
 import shotTicket from '../assets/shots/TicketBot-transcript.png';
 import shotRadio from '../assets/shots/WolfRadio-activity.png';
 import shotAx from '../assets/shots/AXCrypt-gui.png';
 
 const { lang } = Astro.props;
+const hasNotes = (await notesFor(lang)).length > 0;
 const t = home.T[lang];
 const { AREAS, AREA_ORDER, REPOS, MONTHS, FORMS, LINKEDIN, LI_LOCALE, EMAIL, CODE } = home;
 
@@ -59,6 +61,7 @@ const featured = [
 <a href="#esperienza" class="nav-a hide-sm">{t.nav1}</a>
 <a href="#formazione" class="nav-a hide-sm">{t.nav2}</a>
 <a href="#contatti" class="nav-a hide-sm">{t.nav3}</a>
+{hasNotes && <a href={ROUTES.notes[lang]} class="nav-a">{NOTES_UI[lang].nav}</a>}
 <a href={ROUTES.book[lang]} class="nav-a" style="color: #A78BFA">{t.nav4}</a>
 <button type="button" data-term-open title={t.termOpen} class="mono btn" style="min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A3548; background: #0D111A; color: #7EE0A8; font-size: 13px; cursor: pointer"><span aria-hidden="true">&gt;_</span><span class="sr-only">{t.termOpen}</span></button>
 <LangSwitch lang={lang} links={ROUTES.home} />

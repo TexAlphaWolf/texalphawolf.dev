@@ -35,6 +35,14 @@ Requires Node.js 22.23.4 or newer.
 | `public/` | Static files: CVs, icons, `_headers`, `_redirects`, `robots.txt`, `security.txt` |
 | `functions/_middleware.js` | Maintenance mode (Cloudflare Pages Functions) |
 
+## Writing notes
+
+```bash
+npm run note -- it "Come ho costruito il mio homelab"
+```
+
+This creates a draft in `src/content/notes/it/`. Write it in Markdown, set `draft: false` when it is ready, check it with `npm run dev`, then commit and push. Translations of the same note share a `translationKey`. Images go in `public/note/`.
+
 ## Continuous integration
 
 Every push, pull request and Monday morning, GitHub Actions installs the dependencies, runs `npm audit`, builds the site, checks every internal link and anchor and runs Lighthouse on four pages. Dependabot opens weekly updates for npm packages and monthly ones for GitHub Actions.

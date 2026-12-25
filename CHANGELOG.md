@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0-beta.13] - 2026-12-25
+
+### Added
+- Fenrir and Cruscotto case studies in Italian, English and German, based on each project's README, changelog and tests. The images are the project banner and app icon from the repositories, adapted to 16:10.
+
 ## [1.0.0-beta.12] - 2026-12-25
 
 ### Added

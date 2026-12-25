@@ -7,7 +7,9 @@
   "wolfradio",
   "net-ipam-planner",
   "ana-network-traffic-pipeline",
-  "bookmark-guard"
+  "bookmark-guard",
+  "fenrir",
+  "cruscotto"
  ],
  "BASE": {
   "axcrypt": {
@@ -104,6 +106,34 @@
     "Node test runner",
     "jsdom",
     "web-ext"
+   ]
+  },
+  "fenrir": {
+   "name": "Fenrir",
+   "repo": "fenrir",
+   "color": "#5BB8C4",
+   "stack": [
+    "Go",
+    "disgo",
+    "SQLite",
+    "DAVE",
+    "Python",
+    "FastAPI",
+    "Kokoro",
+    "Docker"
+   ]
+  },
+  "cruscotto": {
+   "name": "Cruscotto",
+   "repo": "cruscotto",
+   "color": "#7EC4A0",
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Room",
+    "SQLCipher",
+    "Android Keystore",
+    "TOTP"
    ]
   }
  },
@@ -1687,6 +1717,448 @@
      "Sie schützt vor Fehlklicks und ist keine Sicherheitsfunktion: Wer den Computer benutzt, kann sie abschalten oder die Lesezeichen auf einem anderen Gerät öffnen.",
      "Sie wird manuell geladen; unter Firefox bleibt sie ohne Signatur auf addons.mozilla.org nur bis zum Schließen des Browsers aktiv.",
      "Wenn X die History-Tabs umbenennt oder verschiebt, müssen die Selektoren in config.js angepasst werden."
+    ]
+   }
+  },
+  "fenrir": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Banner di Fenrir: un lupo davanti alla luna e alle montagne",
+    "tagline": "Un lupo guardiano per i server Discord: moderazione, AutoMod, log, livelli e sintesi vocale in un unico bot open source, in Go. È in beta, con il nucleo della v1.0.0 già completo.",
+    "problem": "Volevo un unico bot open source che coprisse moderazione, sicurezza, livelli e voce, in cui ogni funzione è un modulo che gli amministratori accendono e spengono. Doveva anche tenere il meno possibile: il testo dei messaggi solo in memoria, e solo nei server dove i log sono attivi.",
+    "flow": [
+     [
+      "Evento Discord",
+      "messaggio, ingresso, comando"
+     ],
+     [
+      "Gateway",
+      "bot in Go con disgo"
+     ],
+     [
+      "Moduli",
+      "attivabili per server"
+     ],
+     [
+      "SQLite",
+      "impostazioni e casi"
+     ],
+     [
+      "Servizio TTS",
+      "Kokoro, Opus 48 kHz"
+     ],
+     [
+      "Risposta",
+      "canale, DM o voce"
+     ]
+    ],
+    "choices": [
+     [
+      "Ogni funzione è un modulo",
+      "Generale, impostazioni, moderazione con AutoMod, log, benvenuto, livelli e TTS sono moduli separati: ogni server accende solo quelli che gli servono, e aggiungere una funzione vuol dire aggiungere un modulo. Ogni server può anche dare a Fenrir nome, bio e avatar propri."
+     ],
+     [
+      "Casi numerati che scadono",
+      "Avvisi, timeout e ban sono salvati per membro e numerati per tipo (Avviso #1, #2…), scadono dopo un tempo configurabile (90 giorni di default) e si possono cancellare o azzerare. I ban temporanei sono tracciati a parte, così cancellare un caso non lascia mai nessuno bannato per sempre, anche dopo un riavvio."
+     ],
+     [
+      "La voce in un servizio separato",
+      "La sintesi vocale è un piccolo servizio Python con FastAPI e Kokoro, raggiungibile solo dal bot. Restituisce Opus a 48 kHz in frame da 20 ms, così il bot inoltra i pacchetti a Discord senza ricodificarli. L’audio è cifrato end-to-end con il protocollo DAVE di Discord."
+     ],
+     [
+      "Meno dati possibile",
+      "Gli intent privilegiati servono solo per AutoMod, log e benvenuto. Il testo dei messaggi resta solo in memoria, al massimo 24 ore, e solo nei server che hanno attivato i log dei messaggi. Privacy policy e termini di servizio sono nel repository."
+     ]
+    ],
+    "stats": [
+     [
+      "7",
+      "moduli attivabili per server"
+     ],
+     [
+      "3",
+      "lingue: italiano, inglese, tedesco"
+     ],
+     [
+      "28",
+      "voci inglesi per la sintesi vocale"
+     ],
+     [
+      "24 h",
+      "massimo per il testo dei messaggi, solo in memoria"
+     ]
+    ],
+    "limits": [
+     "È ancora in beta: anti-raid, anti-nuke e comandi social arrivano nelle prossime versioni.",
+     "La sintesi vocale legge solo in inglese, e al primo avvio scarica il modello Kokoro (circa 340 MB).",
+     "Per compilarlo fuori da Docker servono cgo, un compilatore C e libdave."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "Fenrir banner: a wolf in front of the moon and mountains",
+    "tagline": "A guardian wolf for Discord servers: moderation, AutoMod, logs, levels and text-to-speech in one open-source bot written in Go. It is in beta, with the v1.0.0 core already complete.",
+    "problem": "I wanted a single open-source bot covering moderation, security, levels and voice, where every feature is a module admins can turn on and off. It also had to keep as little as possible: message text only in memory, and only in servers where logs are on.",
+    "flow": [
+     [
+      "Discord event",
+      "message, join, command"
+     ],
+     [
+      "Gateway",
+      "Go bot on disgo"
+     ],
+     [
+      "Modules",
+      "switchable per server"
+     ],
+     [
+      "SQLite",
+      "settings and cases"
+     ],
+     [
+      "TTS service",
+      "Kokoro, 48 kHz Opus"
+     ],
+     [
+      "Reply",
+      "channel, DM or voice"
+     ]
+    ],
+    "choices": [
+     [
+      "Every feature is a module",
+      "General, settings, moderation with AutoMod, logs, welcome, levels and TTS are separate modules: each server turns on only what it needs, and adding a feature means adding a module. Each server can also give Fenrir its own nickname, bio and avatar."
+     ],
+     [
+      "Numbered cases that expire",
+      "Warnings, timeouts and bans are stored per member and numbered per type (Warning #1, #2…), expire after a configurable time (90 days by default) and can be deleted or reset. Temporary bans are tracked separately, so deleting a case never leaves someone banned forever, even after a restart."
+     ],
+     [
+      "Voice in a separate service",
+      "Text-to-speech is a small Python service with FastAPI and Kokoro, reachable only from the bot. It returns 48 kHz Opus in 20 ms frames, so the bot forwards packets to Discord without re-encoding. Voice is end-to-end encrypted with Discord’s DAVE protocol."
+     ],
+     [
+      "As little data as possible",
+      "Privileged intents are used only for AutoMod, logs and welcome messages. Message text is kept only in memory, for at most 24 hours, and only in servers that turned message logs on. The privacy policy and terms of service are in the repository."
+     ]
+    ],
+    "stats": [
+     [
+      "7",
+      "modules, switchable per server"
+     ],
+     [
+      "3",
+      "languages: English, Italian, German"
+     ],
+     [
+      "28",
+      "English text-to-speech voices"
+     ],
+     [
+      "24 h",
+      "maximum for message text, in memory only"
+     ]
+    ],
+    "limits": [
+     "It is still in beta: anti-raid, anti-nuke and social commands arrive in the next releases.",
+     "Text-to-speech reads English only, and the first start downloads the Kokoro model (about 340 MB).",
+     "Building it outside Docker needs cgo, a C compiler and libdave."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "Fenrir-Banner: ein Wolf vor Mond und Bergen",
+    "tagline": "Ein Wächterwolf für Discord-Server: Moderation, AutoMod, Logs, Level und Sprachausgabe in einem Open-Source-Bot in Go. Er ist in der Beta, der Kern von v1.0.0 ist bereits fertig.",
+    "problem": "Ich wollte einen einzigen Open-Source-Bot für Moderation, Sicherheit, Level und Sprache, bei dem jede Funktion ein Modul ist, das Admins ein- und ausschalten. Außerdem sollte er so wenig wie möglich speichern: Nachrichtentext nur im Arbeitsspeicher und nur auf Servern mit aktiven Logs.",
+    "flow": [
+     [
+      "Discord-Ereignis",
+      "Nachricht, Beitritt, Befehl"
+     ],
+     [
+      "Gateway",
+      "Go-Bot mit disgo"
+     ],
+     [
+      "Module",
+      "pro Server schaltbar"
+     ],
+     [
+      "SQLite",
+      "Einstellungen und Fälle"
+     ],
+     [
+      "TTS-Dienst",
+      "Kokoro, Opus 48 kHz"
+     ],
+     [
+      "Antwort",
+      "Kanal, DM oder Sprache"
+     ]
+    ],
+    "choices": [
+     [
+      "Jede Funktion ist ein Modul",
+      "Allgemein, Einstellungen, Moderation mit AutoMod, Logs, Willkommen, Level und TTS sind getrennte Module: Jeder Server schaltet nur ein, was er braucht, und eine neue Funktion ist ein neues Modul. Jeder Server kann Fenrir außerdem einen eigenen Namen, eine Bio und einen Avatar geben."
+     ],
+     [
+      "Nummerierte Fälle, die ablaufen",
+      "Verwarnungen, Timeouts und Banns werden pro Mitglied gespeichert und pro Typ nummeriert (Verwarnung #1, #2…), laufen nach einer einstellbaren Zeit ab (standardmäßig 90 Tage) und lassen sich löschen oder zurücksetzen. Zeitlich begrenzte Banns werden separat verfolgt, damit das Löschen eines Falls niemanden für immer gebannt lässt, auch nach einem Neustart."
+     ],
+     [
+      "Sprache in einem eigenen Dienst",
+      "Die Sprachausgabe ist ein kleiner Python-Dienst mit FastAPI und Kokoro, nur vom Bot aus erreichbar. Er liefert Opus mit 48 kHz in 20-ms-Frames, sodass der Bot die Pakete ohne Neucodierung an Discord weiterleitet. Die Sprache ist mit Discords DAVE-Protokoll Ende-zu-Ende-verschlüsselt."
+     ],
+     [
+      "So wenig Daten wie möglich",
+      "Privilegierte Intents werden nur für AutoMod, Logs und Willkommensnachrichten genutzt. Nachrichtentext bleibt nur im Arbeitsspeicher, höchstens 24 Stunden, und nur auf Servern mit aktivierten Nachrichten-Logs. Datenschutzerklärung und Nutzungsbedingungen liegen im Repository."
+     ]
+    ],
+    "stats": [
+     [
+      "7",
+      "Module, pro Server schaltbar"
+     ],
+     [
+      "3",
+      "Sprachen: Deutsch, Englisch, Italienisch"
+     ],
+     [
+      "28",
+      "englische Stimmen für die Sprachausgabe"
+     ],
+     [
+      "24 h",
+      "höchstens für Nachrichtentext, nur im Speicher"
+     ]
+    ],
+    "limits": [
+     "Noch in der Beta: Anti-Raid, Anti-Nuke und Social-Befehle kommen in den nächsten Versionen.",
+     "Die Sprachausgabe liest nur Englisch, und beim ersten Start wird das Kokoro-Modell geladen (etwa 340 MB).",
+     "Für einen Build außerhalb von Docker braucht man cgo, einen C-Compiler und libdave."
+    ]
+   }
+  },
+  "cruscotto": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Icona di Cruscotto: un contachilometri azzurro, verde e arancione",
+    "tagline": "Un’app Android offline per il bilancio mensile e il garage dell’auto, con database cifrato e sblocco a più livelli: PIN legato al dispositivo, biometria e TOTP.",
+    "problem": "Volevo tenere stipendio, spese e scadenze dell’auto in un’unica app, senza mandare i miei dati finanziari a nessun server. Per questo l’app non ha nemmeno il permesso di accedere a Internet, e il database esiste solo finché l’app è sbloccata. Il bilancio doveva gestire bene anche i mesi in cui una categoria sfora.",
+    "flow": [
+     [
+      "Sblocco",
+      "PIN, biometria, TOTP"
+     ],
+     [
+      "Keystore",
+      "chiave non estraibile"
+     ],
+     [
+      "SQLCipher",
+      "database AES-256"
+     ],
+     [
+      "Bilancio",
+      "categorie e cuscinetti"
+     ],
+     [
+      "Garage",
+      "scadenze per data e km"
+     ],
+     [
+      "Report PDF",
+      "anno intero, sul telefono"
+     ]
+    ],
+    "choices": [
+     [
+      "Il PIN funziona solo su quel telefono",
+      "Il PIN è avvolto con PBKDF2 e con una chiave non estraibile dell’Android Keystore: provare a indovinarlo funziona solo sul telefono, attraverso il limite di tentativi dell’app, con attese crescenti. Ci sono anche codice di recupero, sblocco biometrico forte, secondo fattore TOTP facoltativo, blocco automatico e niente screenshot."
+     ],
+     [
+      "Il database esiste solo da sbloccato",
+      "La sessione apre il database SQLCipher con la chiave sbloccata; al blocco lo chiude e cancella la chiave dalla memoria. Niente permesso INTERNET, backup cloud di Android disattivato, e il backup JSON passa dal selettore di file del sistema."
+     ],
+     [
+      "Categorie cuscinetto",
+      "Lo stipendio si divide in categorie a percentuale. Quando una categoria sfora, la differenza viene presa dalle categorie cuscinetto nell’ordine scelto e le quote effettive vengono ricalcolate (per esempio Svago dal 10% al 5%); se i cuscinetti finiscono, il disavanzo viene mostrato."
+     ],
+     [
+      "Logica pura, testata sulla JVM",
+      "Bilancio, stato delle scadenze e primitive crittografiche non dipendono da Android e sono coperti da test unitari: TOTP sui vettori di test dell’RFC 6238, Base32, avvolgimento della chiave col PIN, codice di recupero, ribilanciamento. La CI li esegue a ogni push, e ogni tag pubblica un APK firmato."
+     ]
+    ],
+    "stats": [
+     [
+      "0",
+      "permessi di rete"
+     ],
+     [
+      "AES-256",
+      "database SQLCipher"
+     ],
+     [
+      "3",
+      "fattori: PIN, biometria, TOTP"
+     ],
+     [
+      "10",
+      "test unitari sulla JVM"
+     ]
+    ],
+    "limits": [
+     "Si installa dall’APK firmato delle release su GitHub, oppure compilandola con Android Studio.",
+     "Il backup è manuale, in JSON, tramite il selettore di file.",
+     "Le build di release includono solo il codice nativo arm64-v8a e richiedono almeno Android 11."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "Cruscotto icon: a dashboard gauge in azure, green and orange",
+    "tagline": "An offline Android app for a monthly budget and a car garage, with an encrypted database and layered unlock: a PIN bound to the device, biometrics and TOTP.",
+    "problem": "I wanted salary, expenses and car deadlines in one app, without sending my financial data to any server. So the app doesn’t even have the permission to reach the Internet, and the database only exists while the app is unlocked. The budget also had to handle the months when a category overspends.",
+    "flow": [
+     [
+      "Unlock",
+      "PIN, biometrics, TOTP"
+     ],
+     [
+      "Keystore",
+      "non-extractable key"
+     ],
+     [
+      "SQLCipher",
+      "AES-256 database"
+     ],
+     [
+      "Budget",
+      "categories and buffers"
+     ],
+     [
+      "Garage",
+      "deadlines by date and km"
+     ],
+     [
+      "PDF report",
+      "whole year, on the phone"
+     ]
+    ],
+    "choices": [
+     [
+      "The PIN only works on that phone",
+      "The PIN is wrapped with PBKDF2 and a non-extractable Android Keystore key: guessing it only works on the phone, through the app’s attempt limit with growing waits. There is also a recovery code, strong-biometric unlock, an optional TOTP second factor, auto-lock and no screenshots."
+     ],
+     [
+      "The database only exists while unlocked",
+      "The session opens the SQLCipher database with the unwrapped key; on lock it closes it and wipes the key from memory. No INTERNET permission, Android cloud backup disabled, and the JSON backup goes through the system file picker."
+     ],
+     [
+      "Buffer categories",
+      "The salary is split into categories by percentage. When a category overspends, the difference is taken from buffer categories in a chosen order and the effective shares are recalculated (e.g. Leisure 10% → 5%); if the buffers run out, the shortfall is shown."
+     ],
+     [
+      "Pure logic, tested on the JVM",
+      "The budget engine, deadline status and crypto primitives have no Android dependencies and are covered by unit tests: TOTP against the RFC 6238 vectors, Base32, wrapping the key with the PIN, the recovery code, rebalancing. CI runs them on every push, and each tag publishes a signed APK."
+     ]
+    ],
+    "stats": [
+     [
+      "0",
+      "network permissions"
+     ],
+     [
+      "AES-256",
+      "SQLCipher database"
+     ],
+     [
+      "3",
+      "factors: PIN, biometrics, TOTP"
+     ],
+     [
+      "10",
+      "JVM unit tests"
+     ]
+    ],
+    "limits": [
+     "It is installed from the signed APK in the GitHub releases, or built with Android Studio.",
+     "Backups are manual, as JSON, through the file picker.",
+     "Release builds ship only arm64-v8a native code and need Android 11 or later."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "Cruscotto-Symbol: ein Tacho in Hellblau, Grün und Orange",
+    "tagline": "Eine Offline-Android-App für Monatsbudget und Auto-Garage, mit verschlüsselter Datenbank und mehrstufiger Entsperrung: gerätegebundene PIN, Biometrie und TOTP.",
+    "problem": "Ich wollte Gehalt, Ausgaben und Auto-Termine in einer App haben, ohne meine Finanzdaten an irgendeinen Server zu schicken. Deshalb hat die App nicht einmal die Berechtigung für den Internetzugriff, und die Datenbank existiert nur, solange die App entsperrt ist. Außerdem sollte das Budget gut mit Monaten umgehen, in denen eine Kategorie überzogen wird.",
+    "flow": [
+     [
+      "Entsperren",
+      "PIN, Biometrie, TOTP"
+     ],
+     [
+      "Keystore",
+      "nicht exportierbarer Schlüssel"
+     ],
+     [
+      "SQLCipher",
+      "AES-256-Datenbank"
+     ],
+     [
+      "Budget",
+      "Kategorien und Puffer"
+     ],
+     [
+      "Garage",
+      "Termine nach Datum und km"
+     ],
+     [
+      "PDF-Bericht",
+      "ganzes Jahr, auf dem Handy"
+     ]
+    ],
+    "choices": [
+     [
+      "Die PIN funktioniert nur auf diesem Handy",
+      "Die PIN wird mit PBKDF2 und einem nicht exportierbaren Android-Keystore-Schlüssel umhüllt: Raten funktioniert nur auf dem Handy, über das Versuchslimit der App mit wachsenden Wartezeiten. Dazu kommen Wiederherstellungscode, starke biometrische Entsperrung, optionaler TOTP-Zweitfaktor, automatische Sperre und keine Screenshots."
+     ],
+     [
+      "Die Datenbank existiert nur entsperrt",
+      "Die Sitzung öffnet die SQLCipher-Datenbank mit dem entpackten Schlüssel; beim Sperren schließt sie sie und löscht den Schlüssel aus dem Speicher. Keine INTERNET-Berechtigung, Android-Cloud-Backup deaktiviert, und das JSON-Backup läuft über die Dateiauswahl des Systems."
+     ],
+     [
+      "Puffer-Kategorien",
+      "Das Gehalt wird prozentual auf Kategorien verteilt. Überzieht eine Kategorie, wird die Differenz in der gewählten Reihenfolge aus Puffer-Kategorien genommen und die tatsächlichen Anteile werden neu berechnet (z. B. Freizeit von 10 % auf 5 %); sind die Puffer aufgebraucht, wird das Defizit angezeigt."
+     ],
+     [
+      "Reine Logik, auf der JVM getestet",
+      "Budget, Terminstatus und Kryptofunktionen hängen nicht von Android ab und sind durch Unit-Tests abgedeckt: TOTP mit den Testvektoren aus RFC 6238, Base32, das Umhüllen des Schlüssels mit der PIN, der Wiederherstellungscode, das Ausgleichen. Die CI führt sie bei jedem Push aus, und jedes Tag veröffentlicht ein signiertes APK."
+     ]
+    ],
+    "stats": [
+     [
+      "0",
+      "Netzwerkberechtigungen"
+     ],
+     [
+      "AES-256",
+      "SQLCipher-Datenbank"
+     ],
+     [
+      "3",
+      "Faktoren: PIN, Biometrie, TOTP"
+     ],
+     [
+      "10",
+      "Unit-Tests auf der JVM"
+     ]
+    ],
+    "limits": [
+     "Installiert wird das signierte APK aus den GitHub-Releases, oder man baut sie mit Android Studio.",
+     "Backups sind manuell, als JSON, über die Dateiauswahl.",
+     "Release-Builds enthalten nur arm64-v8a-Code und benötigen mindestens Android 11."
     ]
    }
   }

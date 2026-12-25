@@ -159,3 +159,24 @@ a:hover { color: #B4E9FB; }
 .search-empty { padding: 16px 12px; color: #A9B5C6; }
 .search-hint { margin: 0; padding: 10px 16px; border-top: 1px solid #1C2433; font-size: 11px; color: #8E9BAE; }
 @media (max-width: 600px) { .search-hint { display: none; } .search-dlg { margin-top: 16px; } }
+
+/* stampa (Ctrl+P): fondo bianco, niente menu né animazioni, link scritti per esteso */
+@media print {
+  @page { margin: 16mm 14mm; }
+  *, *::before, *::after { background: transparent !important; color: #111 !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+  html, body { background: #fff !important; font-size: 11pt; }
+  .in, .rv, .float, .card, .tile, .cover { opacity: 1 !important; transform: none !important; }
+  header, footer, nav, .progress, .skip, .term, .search-dlg, .marq, .caret, .float, button, form, .langs, video, iframe { display: none !important; }
+  main { padding-top: 0 !important; }
+  section { padding-top: 16px !important; padding-bottom: 16px !important; min-height: 0 !important; }
+  h1, h2, h3, p:has(+ h1), p:has(+ h2), p:has(+ h3) { break-after: avoid; page-break-after: avoid; }
+  li, figure, img, pre, blockquote, table, .tile, .card, section > div > div { break-inside: avoid; page-break-inside: avoid; }
+  [style*="border"] { border-color: #ccc !important; }
+  img { max-width: 100% !important; filter: none !important; }
+  a { text-decoration: underline; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  main a[href^="/"]::after { content: " (texalphawolf.dev" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  main a[href^="/_astro/"]::after, main a.tile::after, main a.card::after, main a.search-hit::after { content: none; }
+  .prose pre { white-space: pre-wrap; border: 1px solid #ccc !important; }
+  .prose code { border: 1px solid #ddd !important; }
+}

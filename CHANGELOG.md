@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0-beta.8] - 2026-12-25
+
+### Added
+- Print stylesheet: pages printed with Ctrl+P come out on white with dark text, without menus, buttons, animations or the search and terminal windows. Links are written out in full, cards are not split across pages, and headings stay with their text.
+
 ## [1.0.0-beta.7] - 2026-12-25
 
 ### Added

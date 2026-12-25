@@ -49,6 +49,9 @@ jobs:
           grep -q "Strict-Transport-Security" dist/_headers
           test -f dist/.well-known/security.txt
 
+      - name: Check security.txt expiry
+        run: npm run check:securitytxt
+
       - uses: actions/upload-artifact@v7
         with:
           name: dist

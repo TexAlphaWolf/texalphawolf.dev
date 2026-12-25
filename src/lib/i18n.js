@@ -7,7 +7,8 @@ export const ROUTES = {
   book: { it: '/manuale/', en: '/en/handbook/', de: '/de/handbuch/' },
   case: (slug) => ({ it: `/progetti/${slug}/`, en: `/en/projects/${slug}/`, de: `/de/projekte/${slug}/` }),
   notes: { it: '/note/', en: '/en/notes/', de: '/de/notizen/' },
-  uses: { it: '/uses/', en: '/en/uses/', de: '/de/uses/' }
+  uses: { it: '/uses/', en: '/en/uses/', de: '/de/uses/' },
+  privacy: { it: '/privacy/', en: '/en/privacy/', de: '/de/datenschutz/' }
 };
 
 export const CV_FILES = {

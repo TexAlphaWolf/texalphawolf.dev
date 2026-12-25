@@ -47,6 +47,11 @@ This creates a draft in `src/content/notes/it/`. Write it in Markdown, set `draf
 
 `npm run build` runs `astro build` and then `scripts/search-index.mjs`, which creates the Pagefind index in `dist/pagefind/`. Only elements marked `data-pagefind-body` are indexed. Search does not work with `npm run dev`; use `npm run build && npm run preview`.
 
+## Yearly maintenance
+
+- `public/.well-known/security.txt`: move `Expires` forward (at most one year). CI fails 30 days before it expires.
+- `src/lib/privacy.js`: update the text and `UPDATED` whenever the services used change.
+
 ## Continuous integration
 
 Every push, pull request and Monday morning, GitHub Actions installs the dependencies, runs `npm audit`, builds the site, checks every internal link and anchor and runs Lighthouse on four pages. Dependabot opens weekly updates for npm packages and monthly ones for GitHub Actions.

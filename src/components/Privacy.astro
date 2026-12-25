@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import NotesHeader from './NotesHeader.astro';
+import { ROUTES } from '../lib/i18n.js';
+import { PRIVACY, UPDATED } from '../lib/privacy.js';
+import { formatDate } from '../lib/notes.js';
+const { lang } = Astro.props;
+const t = PRIVACY[lang];
+---
+<Base lang={lang} title={t.metaTitle} description={t.metaDesc} alternates={ROUTES.privacy}>
+<NotesHeader lang={lang} links={ROUTES.privacy} route={ROUTES.privacy} label={t.nav} />
+<main id="main" style="max-width: 760px; margin: 0 auto; padding: 72px 24px 96px">
+<p class="mono in" style="margin: 0; font-size: 14px; color: #A78BFA">{t.eye}</p>
+<h1 class="h in" style="margin: 8px 0 12px; font-size: clamp(38px, 5vw, 56px); font-weight: 700; letter-spacing: -0.02em">{t.title}</h1>
+<p class="mono in" style="margin: 0 0 24px; font-size: 13px; color: #8E9BAE">{t.updated} <time datetime={UPDATED}>{formatDate(lang, new Date(UPDATED + 'T12:00:00Z'))}</time></p>
+<div class="prose">
+<p style="font-size: 19px; color: #F1F4F9">{t.lead}</p>
+{t.sections.map(([h, ps]) => (
+  <Fragment>
+    <h2>{h}</h2>
+    {ps.map((p) => <p set:html={p} />)}
+  </Fragment>
+))}
+</div>
+</main>
+<footer style="border-top: 1px solid #1C2433">
+<div class="mono" style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8E9BAE">
+<span>© 2026 Luca Tessitore</span>
+<a href={ROUTES.home[lang]} style="color: #8E9BAE">texalphawolf.dev</a>
+</div>
+</footer>
+<script>
+import '../scripts/common.js';
+</script>
+</Base>

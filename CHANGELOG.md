@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.0-beta.9] - 2026-12-25
+
+### Added
+- Privacy page in Italian, English and German (`/privacy/`, `/en/privacy/`, `/de/datenschutz/`), linked from every footer. The text lives in `src/lib/privacy.js`.
+- `npm run check:securitytxt`: fails when `security.txt` expires in less than 30 days. It runs in CI on every push and every Monday.
+
 ## [1.0.0-beta.8] - 2026-12-25
 
 ### Added

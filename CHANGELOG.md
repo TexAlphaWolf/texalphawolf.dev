@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.0-beta.4] - 2026-12-25
+
+### Added
+- Case studies for WolfRadio, IPAM Planner (net-ipam-planner) and flowpipe (ana-network-traffic-pipeline), in Italian, English and German.
+- "Case study" link on the WolfRadio card on the home page.
+
+### Changed
+- Case-study screenshots that are not 16:10 are shown whole, centred on a background of their own colour.
+
 ## [1.0.0-beta.3] - 2026-12-25
 
 ### Added

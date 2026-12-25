@@ -3,7 +3,10 @@
  "ORDER": [
   "axcrypt",
   "sec-mini-siem",
-  "ticketbot"
+  "ticketbot",
+  "wolfradio",
+  "net-ipam-planner",
+  "ana-network-traffic-pipeline"
  ],
  "BASE": {
   "axcrypt": {
@@ -46,6 +49,47 @@
     "Telegram API",
     "FastAPI",
     "React"
+   ]
+  },
+  "wolfradio": {
+   "name": "WolfRadio",
+   "repo": "wolfradio",
+   "color": "#A78BFA",
+   "stack": [
+    "TypeScript",
+    "discord.js v14",
+    "Lavalink v4",
+    "React",
+    "Vite",
+    "Docker",
+    "Navidrome"
+   ]
+  },
+  "net-ipam-planner": {
+   "name": "IPAM Planner",
+   "repo": "net-ipam-planner",
+   "color": "#6FD3F7",
+   "stack": [
+    "Python",
+    "ipaddress",
+    "Docker",
+    "pytest",
+    "mypy",
+    "ruff",
+    "CodeQL"
+   ]
+  },
+  "ana-network-traffic-pipeline": {
+   "name": "flowpipe",
+   "repo": "ana-network-traffic-pipeline",
+   "color": "#7EE0A8",
+   "stack": [
+    "Python",
+    "ClickHouse",
+    "Grafana",
+    "NetFlow / IPFIX",
+    "pcap",
+    "Docker Compose"
    ]
   }
  },
@@ -739,6 +783,675 @@
      "v2 wird nur über Discord verwaltet: das Web-Dashboard kommt mit V3.",
      "Ein offenes Ticket pro Nutzer gleichzeitig, bewusst so gewählt.",
      "Für Transkripte muss der Message-Content-Intent im Developer Portal aktiv sein."
+    ]
+   }
+  },
+  "wolfradio": {
+   "it": {
+    "area": "App & Bot",
+    "alt": "Discord Activity di WolfRadio con testi sincronizzati, coda e comandi dentro un canale vocale",
+    "tagline": "Un bot musicale self-hosted per Discord: scegli il risultato giusto da un menu e ascolti la tua libreria, musica Creative Commons o radio da tutto il mondo. La V2 è una Discord Activity con testi sincronizzati.",
+    "problem": "I grandi bot musicali leggono i metadati da un servizio e prendono l’audio da un altro, spesso da piattaforme da cui non dovrebbero. Volevo un bot per il mio server con la stessa comodità, ma in cui ogni sorgente audio sia una che è lecito usare: niente YouTube, niente scraping, niente aggiramento dei DRM. Doveva anche girare 24 ore su 24 su un Raspberry Pi 5 con Docker.",
+    "flow": [
+     [
+      "/play",
+      "titolo del brano"
+     ],
+     [
+      "Catalogo Deezer",
+      "metadati e risultati"
+     ],
+     [
+      "Menu",
+      "fino a 25 risultati, scegli tu"
+     ],
+     [
+      "Resolver",
+      "libreria, Jamendo o anteprima"
+     ],
+     [
+      "Lavalink v4",
+      "solo sorgente http"
+     ],
+     [
+      "Canale vocale",
+      "card e Activity"
+     ]
+    ],
+    "choices": [
+     [
+      "Solo sorgenti audio lecite",
+      "Lavalink ha attiva soltanto la sorgente http: brani interi dalla tua libreria Navidrome o da Jamendo (Creative Commons), altrimenti l’anteprima ufficiale di 30 secondi. Libreria e radio sono disattivate di default, perché suonarle a un pubblico richiede una licenza."
+     ],
+     [
+      "Prima scegli, poi ascolti",
+      "/play mostra fino a 25 risultati in un menu e non parte nulla finché non scegli. Il brano scelto viene cercato nella tua libreria per codice ISRC o per titolo."
+     ],
+     [
+      "L’Activity servita dal bot stesso",
+      "La V2 è un’app React con l’Embedded App SDK che si apre nel canale vocale: testi in stile karaoke, coda condivisa e comandi, con le stesse regole DJ dei comandi slash. Il bot serve app, API e WebSocket, e un proxy firmato per le copertine che non apre la rete locale."
+     ],
+     [
+      "Listening party senza toccare l’audio di Spotify",
+      "WolfRadio tiene una coda e un orologio condivisi e usa la Web API di Spotify per far partire lo stesso brano, allo stesso punto, sull’app di ciascuno. I token sono salvati cifrati con AES-256-GCM."
+     ]
+    ],
+    "stats": [
+     [
+      "25",
+      "risultati nel menu di scelta"
+     ],
+     [
+      "10.000+",
+      "stazioni radio da radio-browser.info"
+     ],
+     [
+      "AES-256",
+      "token Spotify cifrati"
+     ],
+     [
+      "24/7",
+      "su Raspberry Pi 5 con Docker"
+     ]
+    ],
+    "limits": [
+     "Con il tunnel rapido di Cloudflare l’indirizzo dell’Activity cambia a ogni riavvio; per un indirizzo fisso serve un tunnel con nome sul proprio dominio.",
+     "La listening party di Spotify, in modalità sviluppo, accetta al massimo 5 utenti e richiede Spotify Premium per controllare la riproduzione.",
+     "Dashboard web e statistiche di ascolto (/recap) sono ancora nella roadmap."
+    ]
+   },
+   "en": {
+    "area": "App & Bot",
+    "alt": "WolfRadio Discord Activity with synced lyrics, queue and controls inside a voice channel",
+    "tagline": "A self-hosted Discord music bot: pick the right result from a menu and listen to your own library, Creative Commons music or radio from all over the world. V2 is a Discord Activity with synced lyrics.",
+    "problem": "Big music bots read metadata from one service and fetch audio from another, often from platforms they shouldn’t use. I wanted a bot for my server that is just as convenient, but where every audio source is one it’s allowed to use: no YouTube, no scraping, no DRM circumvention. It also had to run 24/7 on a Raspberry Pi 5 with Docker.",
+    "flow": [
+     [
+      "/play",
+      "song title"
+     ],
+     [
+      "Deezer catalog",
+      "metadata and results"
+     ],
+     [
+      "Menu",
+      "up to 25 results, you pick"
+     ],
+     [
+      "Resolver",
+      "library, Jamendo or preview"
+     ],
+     [
+      "Lavalink v4",
+      "http source only"
+     ],
+     [
+      "Voice channel",
+      "card and Activity"
+     ]
+    ],
+    "choices": [
+     [
+      "Only allowed audio sources",
+      "Lavalink has only the http source enabled: full tracks from your Navidrome library or from Jamendo (Creative Commons), otherwise the official 30-second preview. Library and radio are off by default, because playing them to an audience needs a licence."
+     ],
+     [
+      "Pick first, then listen",
+      "/play shows up to 25 results in a menu and nothing plays until you choose. The chosen song is looked up in your library by ISRC or by title."
+     ],
+     [
+      "The Activity is served by the bot itself",
+      "V2 is a React app built with the Embedded App SDK that opens inside the voice channel: karaoke-style lyrics, a shared queue and controls, with the same DJ rules as the slash commands. The bot serves the app, the API and the WebSocket, plus a signed artwork proxy that never opens the local network."
+     ],
+     [
+      "Listening party without touching Spotify audio",
+      "WolfRadio keeps a shared queue and clock and uses the Spotify Web API to start the same track, at the same position, on each member’s own app. Tokens are stored encrypted with AES-256-GCM."
+     ]
+    ],
+    "stats": [
+     [
+      "25",
+      "results in the picker menu"
+     ],
+     [
+      "10,000+",
+      "radio stations from radio-browser.info"
+     ],
+     [
+      "AES-256",
+      "encrypted Spotify tokens"
+     ],
+     [
+      "24/7",
+      "on a Raspberry Pi 5 with Docker"
+     ]
+    ],
+    "limits": [
+     "With Cloudflare’s quick tunnel the Activity address changes on every restart; a permanent address needs a named tunnel on your own domain.",
+     "The Spotify listening party, in development mode, allows at most 5 users and needs Spotify Premium to control playback.",
+     "A web dashboard and listening stats (/recap) are still on the roadmap."
+    ]
+   },
+   "de": {
+    "area": "App & Bot",
+    "alt": "WolfRadio als Discord Activity mit synchronisierten Songtexten, Warteschlange und Steuerung im Sprachkanal",
+    "tagline": "Ein selbst gehosteter Discord-Musikbot: Du wählst das richtige Ergebnis aus einem Menü und hörst deine eigene Bibliothek, Creative-Commons-Musik oder Radio aus aller Welt. V2 ist eine Discord Activity mit synchronisierten Songtexten.",
+    "problem": "Große Musikbots holen die Metadaten von einem Dienst und das Audio von einem anderen, oft von Plattformen, die sie nicht nutzen dürften. Ich wollte einen Bot für meinen Server, der genauso bequem ist, aber nur Audioquellen nutzt, die erlaubt sind: kein YouTube, kein Scraping, kein Umgehen von DRM. Außerdem sollte er rund um die Uhr auf einem Raspberry Pi 5 mit Docker laufen.",
+    "flow": [
+     [
+      "/play",
+      "Songtitel"
+     ],
+     [
+      "Deezer-Katalog",
+      "Metadaten und Ergebnisse"
+     ],
+     [
+      "Menü",
+      "bis zu 25 Ergebnisse, du wählst"
+     ],
+     [
+      "Resolver",
+      "Bibliothek, Jamendo oder Vorschau"
+     ],
+     [
+      "Lavalink v4",
+      "nur HTTP-Quelle"
+     ],
+     [
+      "Sprachkanal",
+      "Karte und Activity"
+     ]
+    ],
+    "choices": [
+     [
+      "Nur erlaubte Audioquellen",
+      "In Lavalink ist nur die HTTP-Quelle aktiv: ganze Titel aus deiner Navidrome-Bibliothek oder von Jamendo (Creative Commons), sonst die offizielle 30-Sekunden-Vorschau. Bibliothek und Radio sind standardmäßig aus, weil die Wiedergabe vor Publikum eine Lizenz braucht."
+     ],
+     [
+      "Erst wählen, dann hören",
+      "/play zeigt bis zu 25 Ergebnisse in einem Menü, und nichts startet, bevor du wählst. Der gewählte Titel wird per ISRC oder Titel in deiner Bibliothek gesucht."
+     ],
+     [
+      "Die Activity liefert der Bot selbst",
+      "V2 ist eine React-App mit dem Embedded App SDK, die sich im Sprachkanal öffnet: Songtexte im Karaoke-Stil, gemeinsame Warteschlange und Steuerung, mit denselben DJ-Regeln wie die Slash-Befehle. Der Bot liefert App, API und WebSocket sowie einen signierten Cover-Proxy, der das lokale Netz nie öffnet."
+     ],
+     [
+      "Listening Party, ohne Spotify-Audio anzufassen",
+      "WolfRadio führt eine gemeinsame Warteschlange und Uhr und startet über die Spotify Web API denselben Titel an derselben Stelle in der App jedes Mitglieds. Die Tokens werden mit AES-256-GCM verschlüsselt gespeichert."
+     ]
+    ],
+    "stats": [
+     [
+      "25",
+      "Ergebnisse im Auswahlmenü"
+     ],
+     [
+      "10.000+",
+      "Radiosender von radio-browser.info"
+     ],
+     [
+      "AES-256",
+      "verschlüsselte Spotify-Tokens"
+     ],
+     [
+      "24/7",
+      "auf einem Raspberry Pi 5 mit Docker"
+     ]
+    ],
+    "limits": [
+     "Mit dem Quick Tunnel von Cloudflare ändert sich die Adresse der Activity bei jedem Neustart; für eine feste Adresse braucht es einen benannten Tunnel auf der eigenen Domain.",
+     "Die Spotify Listening Party erlaubt im Entwicklungsmodus höchstens 5 Nutzer und braucht Spotify Premium für die Steuerung.",
+     "Web-Dashboard und Hörstatistiken (/recap) stehen noch auf der Roadmap."
+    ]
+   }
+  },
+  "net-ipam-planner": {
+   "it": {
+    "area": "Network Management",
+    "alt": "Report generato da ipam su un piano di indirizzi dimostrativo",
+    "tagline": "Un pianificatore di indirizzi IPv4: alloca le subnet con VLSM, controlla un piano con 8 regole e calcola lo spazio libero. Ogni risultato è calcolato due volte e confrontato.",
+    "problem": "I piani di indirizzamento si disegnano spesso in un foglio di calcolo, e le domande sono sempre le stesse: come divido 10.0.0.0/16 tra reti di dimensioni diverse, qualcosa si sovrappone o esce dalla supernet, il gateway è davvero un indirizzo della sua subnet, ogni subnet contiene gli host previsti, cosa resta libero? Volevo uno strumento che rispondesse a tutto questo e di cui ci si possa fidare, perché ogni risposta è verificata in due modi indipendenti.",
+    "flow": [
+     [
+      "Piano JSON",
+      "lettore rigoroso"
+     ],
+     [
+      "Allocazione VLSM",
+      "first fit, prima le più grandi"
+     ],
+     [
+      "8 controlli",
+      "sovrapposizioni, gateway, capacità…"
+     ],
+     [
+      "Spazio libero",
+      "blocchi CIDR più corti"
+     ],
+     [
+      "Doppia verifica",
+      "ipaddress e versione letterale"
+     ],
+     [
+      "Report",
+      "JSON, Markdown e grafico"
+     ]
+    ],
+    "choices": [
+     [
+      "Due implementazioni, una risposta",
+      "Ogni regola esiste due volte: una con il modulo ipaddress, veloce, e una scritta in modo letterale sugli interi, che si legge in un minuto. Su 102 confronti danno 8.296 valori, tutti uguali, e i test dimostrano che il confronto è in grado di fallire."
+     ],
+     [
+      "Un generatore che sa quali errori ha messo",
+      "Il generatore costruisce un piano coerente, inserisce errori in punti casuali e annota quali. Su 50 piani i controlli trovano tutti i 375 errori inseriti e non segnalano altro. È un tetto massimo, non una stima su piani reali, e il README lo dice chiaramente."
+     ],
+     [
+      "Un lettore severo e indipendente",
+      "Chiavi sconosciute, indirizzi sbagliati, supernet con bit di host e VLAN fuori da 1–4094 sono errori che dicono dove si trovano. Gli indirizzi sono letti da un parser proprio, così il caricamento non dipende dalla libreria che usa la versione veloce."
+     ],
+     [
+      "Pronto per gli script",
+      "Codici di uscita chiari (0 tutto bene, 1 problemi trovati, 2 errore) e un’immagine Docker che gira in sola lettura, senza permessi, senza rete e con no-new-privileges."
+     ]
+    ],
+    "stats": [
+     [
+      "8",
+      "regole di controllo"
+     ],
+     [
+      "375/375",
+      "errori inseriti trovati, 0 falsi allarmi"
+     ],
+     [
+      "2,4 µs",
+      "per richiesta di allocazione"
+     ],
+     [
+      "8.296",
+      "valori confrontati, tutti uguali"
+     ]
+    ],
+    "limits": [
+     "Solo IPv4.",
+     "I dati sono sintetici e il punteggio di rilevamento è calcolato su errori inseriti dallo stesso autore.",
+     "Sovrapposizioni e VLAN ripetute sono segnalate come problemi: è giusto per un solo dominio di routing, non dove VRF o sedi diverse riusano legittimamente indirizzi e VLAN.",
+     "Niente DHCP, routing, consigli di aggregazione delle rotte o integrazione con un IPAM reale."
+    ]
+   },
+   "en": {
+    "area": "Network Management",
+    "alt": "Report generated by ipam on a demo address plan",
+    "tagline": "An IPv4 address planner: allocates subnets with VLSM, checks a plan against 8 rules and works out the free space. Every result is computed twice and compared.",
+    "problem": "Address plans are often drawn in a spreadsheet, and the questions are always the same: how do I divide 10.0.0.0/16 among networks of different sizes, does anything overlap or stick out of the supernet, is the gateway really an address of its subnet, does each subnet hold the hosts planned for it, and what is left? I wanted a tool that answers all of this and can be trusted, because every answer is checked two independent ways.",
+    "flow": [
+     [
+      "JSON plan",
+      "strict reader"
+     ],
+     [
+      "VLSM allocation",
+      "first fit, largest first"
+     ],
+     [
+      "8 checks",
+      "overlaps, gateways, capacity…"
+     ],
+     [
+      "Free space",
+      "shortest CIDR blocks"
+     ],
+     [
+      "Double check",
+      "ipaddress and literal version"
+     ],
+     [
+      "Report",
+      "JSON, Markdown and figure"
+     ]
+    ],
+    "choices": [
+     [
+      "Two implementations, one answer",
+      "Every rule exists twice: once with the ipaddress module, which is fast, and once written literally on integers, which can be read in a minute. On 102 comparisons they give 8,296 values, all equal, and the tests show the comparison is able to fail."
+     ],
+     [
+      "A generator that knows which faults it added",
+      "The generator builds a consistent plan, injects faults at random places and writes down which. Across 50 plans the checks find all 375 injected faults and report nothing else. That is a ceiling, not an estimate for real plans, and the README says so."
+     ],
+     [
+      "A strict, independent reader",
+      "Unknown keys, bad addresses, a supernet with host bits and VLANs outside 1–4094 are errors that say where they are. Addresses are read by a parser of its own, so loading does not depend on the library the fast version uses."
+     ],
+     [
+      "Ready for scripts",
+      "Clear exit codes (0 fine, 1 findings, 2 error) and a Docker image that runs read-only, with no capabilities, no network and no-new-privileges."
+     ]
+    ],
+    "stats": [
+     [
+      "8",
+      "check rules"
+     ],
+     [
+      "375/375",
+      "injected faults found, 0 false alarms"
+     ],
+     [
+      "2.4 µs",
+      "per allocation request"
+     ],
+     [
+      "8,296",
+      "values compared, all equal"
+     ]
+    ],
+    "limits": [
+     "IPv4 only.",
+     "The data is synthetic and the detection score is computed on faults injected by the same author.",
+     "Overlaps and repeated VLANs are reported as findings: right for one routing domain, wrong where VRFs or sites legitimately reuse addresses and VLANs.",
+     "No DHCP, routing, route summarisation advice or integration with a real IPAM."
+    ]
+   },
+   "de": {
+    "area": "Network Management",
+    "alt": "Von ipam erzeugter Bericht zu einem Demo-Adressplan",
+    "tagline": "Ein IPv4-Adressplaner: vergibt Subnetze mit VLSM, prüft einen Plan anhand von 8 Regeln und berechnet den freien Adressraum. Jedes Ergebnis wird doppelt berechnet und verglichen.",
+    "problem": "Adresspläne entstehen oft in einer Tabelle, und die Fragen sind immer dieselben: Wie teile ich 10.0.0.0/16 auf Netze unterschiedlicher Größe auf, überschneidet sich etwas oder ragt aus dem Supernetz heraus, ist das Gateway wirklich eine Adresse seines Subnetzes, fasst jedes Subnetz die geplanten Hosts, und was bleibt frei? Ich wollte ein Werkzeug, das all das beantwortet und dem man vertrauen kann, weil jede Antwort auf zwei unabhängige Arten geprüft wird.",
+    "flow": [
+     [
+      "JSON-Plan",
+      "strenger Leser"
+     ],
+     [
+      "VLSM-Vergabe",
+      "First Fit, größte zuerst"
+     ],
+     [
+      "8 Prüfungen",
+      "Überschneidungen, Gateways, Kapazität…"
+     ],
+     [
+      "Freier Raum",
+      "kürzeste CIDR-Blöcke"
+     ],
+     [
+      "Doppelte Prüfung",
+      "ipaddress und wörtliche Version"
+     ],
+     [
+      "Bericht",
+      "JSON, Markdown und Grafik"
+     ]
+    ],
+    "choices": [
+     [
+      "Zwei Implementierungen, eine Antwort",
+      "Jede Regel gibt es zweimal: einmal mit dem schnellen Modul ipaddress und einmal wörtlich auf Ganzzahlen geschrieben, in einer Minute lesbar. Bei 102 Vergleichen liefern sie 8.296 Werte, alle gleich, und die Tests zeigen, dass der Vergleich fehlschlagen kann."
+     ],
+     [
+      "Ein Generator, der seine Fehler kennt",
+      "Der Generator baut einen stimmigen Plan, fügt an zufälligen Stellen Fehler ein und notiert welche. Über 50 Pläne finden die Prüfungen alle 375 eingefügten Fehler und melden nichts anderes. Das ist eine Obergrenze, keine Schätzung für echte Pläne, und das README sagt es offen."
+     ],
+     [
+      "Ein strenger, unabhängiger Leser",
+      "Unbekannte Schlüssel, falsche Adressen, ein Supernetz mit Host-Bits und VLANs außerhalb von 1–4094 sind Fehler mit Ortsangabe. Adressen liest ein eigener Parser, damit das Laden nicht von der Bibliothek der schnellen Version abhängt."
+     ],
+     [
+      "Bereit für Skripte",
+      "Klare Exit-Codes (0 alles gut, 1 Befunde, 2 Fehler) und ein Docker-Image, das schreibgeschützt läuft, ohne Capabilities, ohne Netzwerk und mit no-new-privileges."
+     ]
+    ],
+    "stats": [
+     [
+      "8",
+      "Prüfregeln"
+     ],
+     [
+      "375/375",
+      "eingefügte Fehler gefunden, 0 Fehlalarme"
+     ],
+     [
+      "2,4 µs",
+      "pro Vergabeanfrage"
+     ],
+     [
+      "8.296",
+      "verglichene Werte, alle gleich"
+     ]
+    ],
+    "limits": [
+     "Nur IPv4.",
+     "Die Daten sind synthetisch, und die Erkennungsrate bezieht sich auf Fehler, die derselbe Autor eingefügt hat.",
+     "Überschneidungen und doppelte VLANs gelten als Befunde: richtig für eine Routing-Domäne, falsch, wo VRFs oder Standorte Adressen und VLANs legitim wiederverwenden.",
+     "Kein DHCP, kein Routing, keine Hinweise zur Routenzusammenfassung und keine Anbindung an ein echtes IPAM."
+    ]
+   }
+  },
+  "ana-network-traffic-pipeline": {
+   "it": {
+    "area": "Analytics",
+    "alt": "Dashboard Grafana di flowpipe sui dati di esempio, con il picco di upload e le anomalie segnalate",
+    "tagline": "Trasforma il traffico di rete in risposte: chi parla di più, con quali servizi e quando succede qualcosa di strano. Catture pcap e NetFlow/IPFIX in ClickHouse, con rilevamento di picchi e port scan e una dashboard Grafana pronta.",
+    "problem": "Una rete di casa o di un piccolo ufficio produce tantissimi dati sul traffico, ma il router mostra qualche contatore e nessuno storico, e gli analizzatori di flussi commerciali sono pesanti. Volevo la versione piccola e verificabile: niente agenti, nessuna dipendenza Python in esecuzione e ogni numero riconducibile a una query SQL leggibile.",
+    "flow": [
+     [
+      "Sorgenti",
+      "pcap, pcapng o NetFlow v5/v9/IPFIX"
+     ],
+     [
+      "Flussi",
+      "da pacchetti a flussi, allow-list"
+     ],
+     [
+      "ClickHouse",
+      "flussi e riepilogo al minuto"
+     ],
+     [
+      "Rilevatori",
+      "picchi e port scan"
+     ],
+     [
+      "Grafana",
+      "dashboard in sola lettura"
+     ],
+     [
+      "Report",
+      "testo e HTML"
+     ]
+    ],
+    "choices": [
+     [
+      "Solo libreria standard",
+      "In esecuzione usa soltanto la libreria standard di Python, con parser pensati per input non fidati: pcap in qualsiasi ordine di byte, timestamp in µs e ns, VLAN, IPv4 e IPv6 con intestazioni di estensione."
+     ],
+     [
+      "Rilevamento robusto",
+      "I picchi si trovano con mediana e MAD mobili, che non vengono falsati dal picco stesso; un port scan è una sorgente che tocca molte coppie host/porta. Nel campione l’upload da 90 MB/min e la scansione dall’esterno emergono senza nessuna regola scritta a mano."
+     ],
+     [
+      "Verificato con un esportatore vero",
+      "La CI fa girare softflowd su traffico HTTP reale in NetFlow v5, v9 e IPFIX e controlla che ogni flusso sia salvato con byte e pacchetti identici. Poi avvia l’intero stack (ClickHouse, Grafana, collector) e lo verifica da capo a fondo."
+     ],
+     [
+      "Sicurezza e privacy",
+      "Il collector accetta solo gli esportatori elencati e non parte su un indirizzo di rete senza elenco; scrittura e lettura usano utenti del database separati. Con una chiave, ogni indirizzo diventa uno pseudonimo stabile prima di essere salvato."
+     ]
+    ],
+    "stats": [
+     [
+      "5",
+      "formati di ingresso"
+     ],
+     [
+      "0",
+      "dipendenze Python in esecuzione"
+     ],
+     [
+      "1 min",
+      "riepilogo automatico in ClickHouse"
+     ],
+     [
+      "90 MB/min",
+      "picco trovato senza regole manuali"
+     ]
+    ],
+    "limits": [
+     "Non cattura i pacchetti da solo: servono tcpdump/dumpcap o un esportatore NetFlow.",
+     "I flussi ricavati da un pcap sono unidirezionali e usano timeout di inattività e attività (15 s / 60 s), quindi le connessioni molto lunghe appaiono come più flussi.",
+     "I template di opzioni di NetFlow v9/IPFIX e i campi specifici dei produttori vengono ignorati.",
+     "Il rilevamento dei picchi lavora sul traffico totale al minuto, ha bisogno di circa 8 minuti di storico ed è tarato per reti con traffico abbastanza regolare."
+    ]
+   },
+   "en": {
+    "area": "Analytics",
+    "alt": "flowpipe Grafana dashboard on the sample data, with the upload spike and the flagged anomalies",
+    "tagline": "Turns network traffic into answers: who talks the most, to which services, and when something unusual happens. pcap captures and NetFlow/IPFIX into ClickHouse, with spike and port-scan detection and a ready-made Grafana dashboard.",
+    "problem": "A home or small-office network produces plenty of traffic data, but the router shows a few counters and no history, and commercial flow analysers are heavy. I wanted the small, auditable version: no agents, no Python dependencies at runtime, and every number traceable to a SQL query you can read.",
+    "flow": [
+     [
+      "Sources",
+      "pcap, pcapng or NetFlow v5/v9/IPFIX"
+     ],
+     [
+      "Flows",
+      "packets to flows, allow-list"
+     ],
+     [
+      "ClickHouse",
+      "flows and one-minute rollup"
+     ],
+     [
+      "Detectors",
+      "spikes and port scans"
+     ],
+     [
+      "Grafana",
+      "read-only dashboard"
+     ],
+     [
+      "Reports",
+      "text and HTML"
+     ]
+    ],
+    "choices": [
+     [
+      "Standard library only",
+      "At runtime it uses only Python’s standard library, with parsers built for untrusted input: pcap in either byte order, µs and ns timestamps, VLAN tags, IPv4 and IPv6 with extension headers."
+     ],
+     [
+      "Robust detection",
+      "Spikes are found with a rolling median and MAD, which the spike itself cannot skew; a port scan is one source touching many host/port pairs. In the sample, the 90 MB/min upload and the scan from the internet stand out without any hand-written rule."
+     ],
+     [
+      "Tested against a real exporter",
+      "CI runs softflowd on live HTTP traffic as NetFlow v5, v9 and IPFIX and checks that every flow is stored with identical byte and packet counts. It then brings up the whole stack (ClickHouse, Grafana, collector) and checks it end to end."
+     ],
+     [
+      "Security and privacy",
+      "The collector accepts only the exporters you list and refuses to start on a network address without that list; writing and reading use separate database users. With a key, every address becomes a stable pseudonym before it is stored."
+     ]
+    ],
+    "stats": [
+     [
+      "5",
+      "input formats"
+     ],
+     [
+      "0",
+      "Python dependencies at runtime"
+     ],
+     [
+      "1 min",
+      "automatic rollup in ClickHouse"
+     ],
+     [
+      "90 MB/min",
+      "spike found without hand-written rules"
+     ]
+    ],
+    "limits": [
+     "It does not capture packets itself: use tcpdump/dumpcap or a NetFlow exporter.",
+     "Flows built from a pcap are unidirectional and use idle/active timeouts (15 s / 60 s), so very long connections appear as several flows.",
+     "NetFlow v9/IPFIX options templates and enterprise-specific fields are skipped.",
+     "Spike detection works on total traffic per minute, needs about 8 minutes of history and is tuned for networks with fairly regular traffic."
+    ]
+   },
+   "de": {
+    "area": "Analytics",
+    "alt": "Grafana-Dashboard von flowpipe mit den Beispieldaten, der Upload-Spitze und den markierten Anomalien",
+    "tagline": "Macht aus Netzwerkverkehr Antworten: wer am meisten spricht, mit welchen Diensten, und wann etwas Ungewöhnliches passiert. pcap-Mitschnitte und NetFlow/IPFIX in ClickHouse, mit Erkennung von Spitzen und Portscans und fertigem Grafana-Dashboard.",
+    "problem": "Ein Heim- oder Kleinbüronetz erzeugt jede Menge Verkehrsdaten, aber der Router zeigt nur ein paar Zähler und keinen Verlauf, und kommerzielle Flow-Analysatoren sind schwer. Ich wollte die kleine, nachprüfbare Variante: keine Agenten, keine Python-Abhängigkeiten zur Laufzeit, und jede Zahl lässt sich auf eine lesbare SQL-Abfrage zurückführen.",
+    "flow": [
+     [
+      "Quellen",
+      "pcap, pcapng oder NetFlow v5/v9/IPFIX"
+     ],
+     [
+      "Flows",
+      "Pakete zu Flows, Allow-List"
+     ],
+     [
+      "ClickHouse",
+      "Flows und Minuten-Rollup"
+     ],
+     [
+      "Detektoren",
+      "Spitzen und Portscans"
+     ],
+     [
+      "Grafana",
+      "schreibgeschütztes Dashboard"
+     ],
+     [
+      "Berichte",
+      "Text und HTML"
+     ]
+    ],
+    "choices": [
+     [
+      "Nur Standardbibliothek",
+      "Zur Laufzeit nutzt es nur die Python-Standardbibliothek, mit Parsern für nicht vertrauenswürdige Eingaben: pcap in beiden Byte-Reihenfolgen, µs- und ns-Zeitstempel, VLAN-Tags, IPv4 und IPv6 mit Erweiterungs-Headern."
+     ],
+     [
+      "Robuste Erkennung",
+      "Spitzen werden mit gleitendem Median und MAD gefunden, die die Spitze selbst nicht verzerrt; ein Portscan ist eine Quelle, die viele Host/Port-Paare berührt. Im Beispiel fallen der Upload mit 90 MB/min und der Scan aus dem Internet ohne handgeschriebene Regel auf."
+     ],
+     [
+      "Mit einem echten Exporter getestet",
+      "Die CI lässt softflowd auf echtem HTTP-Verkehr als NetFlow v5, v9 und IPFIX laufen und prüft, dass jeder Flow mit identischen Byte- und Paketzahlen gespeichert wird. Danach startet sie den ganzen Stack (ClickHouse, Grafana, Collector) und prüft ihn von Anfang bis Ende."
+     ],
+     [
+      "Sicherheit und Datenschutz",
+      "Der Collector nimmt nur gelistete Exporter an und startet ohne Liste nicht auf einer Netzwerkadresse; Schreiben und Lesen nutzen getrennte Datenbankbenutzer. Mit einem Schlüssel wird jede Adresse vor dem Speichern zu einem stabilen Pseudonym."
+     ]
+    ],
+    "stats": [
+     [
+      "5",
+      "Eingabeformate"
+     ],
+     [
+      "0",
+      "Python-Abhängigkeiten zur Laufzeit"
+     ],
+     [
+      "1 min",
+      "automatisches Rollup in ClickHouse"
+     ],
+     [
+      "90 MB/min",
+      "Spitze ohne handgeschriebene Regeln gefunden"
+     ]
+    ],
+    "limits": [
+     "Es schneidet selbst keine Pakete mit: dafür braucht es tcpdump/dumpcap oder einen NetFlow-Exporter.",
+     "Aus einem pcap gebildete Flows sind unidirektional und nutzen Leerlauf- und Aktiv-Timeouts (15 s / 60 s); sehr lange Verbindungen erscheinen daher als mehrere Flows.",
+     "Options-Templates von NetFlow v9/IPFIX und herstellerspezifische Felder werden übersprungen.",
+     "Die Spitzenerkennung arbeitet auf dem Gesamtverkehr pro Minute, braucht etwa 8 Minuten Verlauf und ist auf Netze mit eher regelmäßigem Verkehr abgestimmt."
     ]
    }
   }

@@ -34,7 +34,7 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "pagefind": "^1.6.0",
-    "satori": "^0.64.3",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6"
   }
 }
